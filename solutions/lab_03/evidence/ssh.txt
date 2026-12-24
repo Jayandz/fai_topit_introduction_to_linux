@@ -1,0 +1,56 @@
+256 SHA256:SUOO56S7/GCUFrNaVN8qe9Bmi7+eYHUXyDUn36a+Txo lab3-dec03 (ED25519)
+
+    home=$(getent passwd "$user" | cut -d: -f6)
+    install -d -o "$user" -g "$user" -m 700 "$home/.ssh"
+    touch "$home/.ssh/authorized_keys"
+    grep -Fxq -- 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFlgyK2L4gpSLVsDbFQiI17HNbKXH6/C4HWQis8K5vEa lab3-dec03' "$home/.ssh/authorized_keys" || printf '%s\n' 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFlgyK2L4gpSLVsDbFQiI17HNbKXH6/C4HWQis8K5vEa lab3-dec03' >> "$home/.ssh/authorized_keys"
+    chown "$user:$user" "$home/.ssh/authorized_keys"
+    chmod 600 "$home/.ssh/authorized_keys"
+    stat -c '%a %U:%G %n' "$home/.ssh" "$home/.ssh/authorized_keys"
+done
+700 ymi:ymi /home/ymi/.ssh
+600 ymi:ymi /home/ymi/.ssh/authorized_keys
+700 mla-1:mla-1 /home/mla-1/.ssh
+600 mla-1:mla-1 /home/mla-1/.ssh/authorized_keys
+[exit 0]
+
+Before restart:
+$ whoami; echo "$SSH_CONNECTION"
+mla-1
+10.0.2.2 51944 10.0.2.15 22
+[exit 0]
+
+set -e
+config=/etc/ssh/sshd_config
+tmp=$(mktemp)
+{
+    printf '%s
+' 'PermitRootLogin no' 'PubkeyAuthentication yes' 'AuthorizedKeysFile .ssh/authorized_keys' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' 'LoginGraceTime 30' 'MaxAuthTries 2'
+    awk 'tolower($1)=="match" {matched=1} !matched && tolower($1) ~ /^(permitrootlogin|pubkeyauthentication|authorizedkeysfile|passwordauthentication|kbdinteractiveauthentication|logingracetime|maxauthtries)$/ {next} {print}' "$config"
+} > "$tmp"
+cat "$tmp" > "$config"
+rm -f -- "$tmp"
+/usr/sbin/sshd -t
+/usr/sbin/sshd -T | grep -E '^(port|permitrootlogin|pubkeyauthentication|authorizedkeysfile|passwordauthentication|kbdinteractiveauthentication|logingracetime|maxauthtries) '
+systemctl restart ssh
+systemctl is-active ssh
+port 22
+logingracetime 30
+maxauthtries 2
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+authorizedkeysfile .ssh/authorized_keys
+active
+[exit 0]
+
+After restart:
+$ whoami; echo "$SSH_CONNECTION"
+mla-1
+10.0.2.2 51946 10.0.2.15 22
+[exit 0]
+
+ymi: Bad authentication type; allowed types: ['publickey']
+
+root: Authentication failed.

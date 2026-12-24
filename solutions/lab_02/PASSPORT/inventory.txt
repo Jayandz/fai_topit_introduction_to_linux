@@ -1,0 +1,103 @@
+=== Дата ===
+Tue Nov  3 16:34:28 MSK 2026
+=== Хост ===
+kill
+=== Пользователь ===
+root
+=== Сеансы ===
+root     seat0        Nov  3 16:30
+root     tty3         Nov  3 16:30
+Debian-gdm seat0        Nov  3 16:29
+Debian-gdm tty1         Nov  3 16:29
+=== Текущий каталог ===
+/root/lab_02
+=== Файлы ===
+total 56
+drwx------ 4 root root 4096 Nov  3 16:34 .
+drwx------ 6 root root 4096 Nov  3 16:34 ..
+drwxr-xr-x 4 root root 4096 Nov  3 16:34 PASSPORT
+drwxr-xr-x 2 root root 4096 Nov  3 16:34 baseline
+-rw-r--r-- 1 root root  156 Nov  3 16:34 bashrc_lab2.txt
+-rwxr-xr-x 1 root root  310 Nov  3 16:34 script221
+-rwxr-xr-x 1 root root  513 Nov  3 16:34 script222
+-rwxr-xr-x 1 root root  183 Nov  3 16:34 script223
+-rwxr-xr-x 1 root root  413 Nov  3 16:34 script224
+-rwxr-xr-x 1 root root  516 Nov  3 16:34 script225
+-rwxr-xr-x 1 root root  483 Nov  3 16:34 script226
+-rwxr-xr-x 1 root root  698 Nov  3 16:34 script23
+-rwxr-xr-x 1 root root 1112 Nov  3 16:34 script_passport.sh
+-rwxr-xr-x 1 root root 3677 Nov  3 16:34 script_passport_v2.sh
+=== Ядро и архитектура ===
+Linux 6.12.111+deb13-amd64 x86_64
+Разрядность: 64
+=== Операционная система ===
+Debian GNU/Linux 13 (trixie)
+=== Модель процессора ===
+AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+=== Частота процессора ===
+4292.012 MHz (текущее значение, доступное гостевой ОС)
+=== Количество логических ядер ===
+1
+=== Кэши всех доступных уровней ===
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      32K   16 Data            1   32        1             64
+L1i       32K      32K   16 Instruction     1   32        1             64
+L2         1M       1M    8 Unified         2 2048        1             64
+L3        16M      16M 1024 Unified         3  256        1             64
+=== Объём физической памяти ===
+MemTotal:        2021292 kB
+=== Материнская плата ===
+Manufacturer: Oracle Corporation
+Product Name: VirtualBox
+Version: 1.2
+=== Версия и дата BIOS ===
+Vendor: innotek GmbH
+Version: VirtualBox
+Release Date: 12/01/2006
+=== Все устройства PCI ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+=== Сводка lshw ===
+H/W path            Device      Class       Description
+=======================================================
+                                system      VirtualBox
+/0                              bus         VirtualBox
+/0/0                            memory      128KiB BIOS
+/0/1                            memory      2GiB System memory
+/0/2                            processor   AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+/0/100                          bridge      440FX - 82441FX PMC [Natoma]
+/0/100/1                        bridge      82371SB PIIX3 ISA [Natoma/Triton II]
+/0/100/1/0                      input       PnP device PNP0303
+/0/100/1/1                      input       PnP device PNP0f03
+/0/100/1.1          scsi0       storage     82371AB/EB/MB PIIX4 IDE
+/0/100/1.1/0.0.0    /dev/cdrom  disk        CD-ROM
+/0/100/2            /dev/fb0    display     SVGA II Adapter
+/0/100/3            enp0s3      network     82540EM Gigabit Ethernet Controller
+/0/100/4            input8      input       VirtualBox mouse integration
+/0/100/5            card0       multimedia  82801AA AC'97 Audio Controller
+/0/100/6                        bus         KeyLargo/Intrepid USB
+/0/100/6/1          usb2        bus         OHCI PCI host controller
+/0/100/6/1/1        input6      input       VirtualBox USB Tablet
+/0/100/7                        bridge      82371AB/EB/MB PIIX4 ACPI
+/0/100/b                        bus         82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+/0/100/b/1          usb1        bus         EHCI Host Controller
+/0/100/d            scsi2       storage     82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode]
+/0/100/d/0.0.0      /dev/sda    disk        21GB VBOX HARDDISK
+/0/100/d/0.0.0/1    /dev/sda1   volume      18GiB EXT4 volume
+/0/100/d/0.0.0/2    /dev/sda2   volume      1101MiB Extended partition
+/0/100/d/0.0.0/2/5  /dev/sda5   volume      1101MiB Linux swap volume
+/1                  input0      input       AT Translated Set 2 keyboard
+/2                  input2      input       Power Button
+/3                  input3      input       Sleep Button
+/4                  input4      input       Video Bus
+/5                  input5      input       ImExPS/2 Generic Explorer Mouse
+/6                  input7      input       PC Speaker

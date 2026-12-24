@@ -1,0 +1,1 @@
+u1 ALL=(root) /usr/bin/passwd ^[a-z_][a-z0-9_-]*$, !/usr/bin/passwd root

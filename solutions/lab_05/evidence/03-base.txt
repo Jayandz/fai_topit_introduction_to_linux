@@ -1,0 +1,36 @@
+# docker ps --filter name=base
+docker exec base bash -c 'dpkg-query -W nano'
+docker exec base which nano
+docker diff base | sed -n '1,20p'
+docker diff base | grep ' /usr/bin/nano$'
+rc=0
+docker run --rm ubuntu which nano || rc=$?
+echo "ubuntu which nano exit=$rc"
+test "$rc" = 1
+
+CONTAINER ID   IMAGE     COMMAND       CREATED          STATUS          PORTS     NAMES
+d2422af9207e   ubuntu    "/bin/bash"   28 minutes ago   Up 28 minutes             base
+nano	8.7.1-1ubuntu0.1
+/usr/bin/nano
+C /var
+C /var/lib
+C /var/lib/apt
+C /var/lib/apt/extended_states
+C /var/lib/apt/lists
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute-backports_universe_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute-updates_main_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_universe_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_resolute-security_InRelease
+A /var/lib/apt/lists/security.ubuntu.com_ubuntu_dists_resolute-security_multiverse_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute-updates_multiverse_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute-updates_restricted_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_multiverse_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_restricted_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/lock
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute-backports_InRelease
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute-updates_universe_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_InRelease
+A /var/lib/apt/lists/archive.ubuntu.com_ubuntu_dists_resolute_main_binary-amd64_Packages.lz4
+A /var/lib/apt/lists/auxfiles
+A /usr/bin/nano
+ubuntu which nano exit=1

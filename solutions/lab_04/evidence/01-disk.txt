@@ -1,0 +1,22 @@
+# hostname
+cat /etc/debian_version
+lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS,MODEL,SERIAL
+blockdev --getsize64 /dev/sdb
+blockdev --getss /dev/sdb
+blockdev --getsz /dev/sdb
+findmnt -no SOURCE /
+wipefs -n /dev/sdb
+
+itmo45
+13.7
+NAME   TYPE  SIZE FSTYPE MOUNTPOINTS MODEL         SERIAL
+sda    disk   20G                    VBOX HARDDISK VB99bfe5a2-0cda0a72
+|-sda1 part 18.9G ext4   /                         
+|-sda2 part    1K                                  
+`-sda5 part  1.1G swap   [SWAP]                    
+sdb    disk    2G                    VBOX HARDDISK VB1851554d-0f24cd2b
+sr0    rom  1024M                    VBOX CD-ROM   VB0-01f003f6
+2147483648
+512
+4194304
+/dev/sda1

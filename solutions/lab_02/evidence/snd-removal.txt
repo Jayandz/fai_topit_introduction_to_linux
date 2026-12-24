@@ -1,0 +1,26 @@
+$ rmmod snd
+rmmod: ERROR: Module snd is in use by: snd_seq snd_seq_device snd_intel8x0 snd_timer snd_ac97_codec snd_pcm
+$ lsmod | grep snd
+snd_seq_dummy          12288  0
+snd_hrtimer            12288  1
+snd_seq               110592  7 snd_seq_dummy
+snd_seq_device         16384  1 snd_seq
+snd_intel8x0           49152  0
+snd_ac97_codec        196608  1 snd_intel8x0
+ac97_bus               12288  1 snd_ac97_codec
+snd_pcm               188416  2 snd_intel8x0,snd_ac97_codec
+snd_timer              53248  3 snd_seq,snd_hrtimer,snd_pcm
+snd                   151552  8 snd_seq,snd_seq_device,snd_intel8x0,snd_timer,snd_ac97_codec,snd_pcm
+soundcore              16384  1 snd
+$ fuser -v /dev/snd/*
+                     USER        PID ACCESS COMMAND
+/dev/snd/seq:        Debian-gdm    832 F.... pipewire
+$ lsof /dev/snd/*
+lsof: WARNING: can't stat() fuse.portal file system /run/user/110/doc
+      Output information may be incomplete.
+COMMAND  PID       USER FD   TYPE DEVICE SIZE/OFF NODE NAME
+pipewire 832 Debian-gdm 57u   CHR  116,1      0t0  346 /dev/snd/seq
+pipewire 832 Debian-gdm 58u   CHR  116,1      0t0  346 /dev/snd/seq
+$ rmmod snd_seq_dummy
+$ rmmod snd_seq
+rmmod: ERROR: Module snd_seq is in use

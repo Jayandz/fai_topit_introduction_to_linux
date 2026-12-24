@@ -1,0 +1,14 @@
+/home/ymi/lab3-dec03/script32 & echo "LAB_BG=$!"; jobs -l
+[?2004l[1] 2277
+LAB_BG=2277
+[1]+  2277 Running                 /home/ymi/lab3-dec03/script32 &
+[?2004h]0;ymi@kill: ~ymi@kill:~$ fg %1
+[?2004l/home/ymi/lab3-dec03/script32
+^Z
+[1]+  Stopped                 /home/ymi/lab3-dec03/script32
+[?2004h]0;ymi@kill: ~ymi@kill:~$ jobs -l; bg %1; jobs -l; kill %1; wait %1; jobs -l
+[?2004l[1]+  2277 Stopped                 /home/ymi/lab3-dec03/script32
+[1]+ /home/ymi/lab3-dec03/script32 &
+[1]+  2277 Running                 /home/ymi/lab3-dec03/script32 &
+[1]+  Terminated              /home/ymi/lab3-dec03/script32
+[?2004h]0;ymi@kill: ~ymi@kill:~$ 

@@ -1,0 +1,23 @@
+# cd /opt/lab_04
+mkdir -p test-empty/config
+export LVM_SYSTEM_DIR=$PWD/test-empty/config
+printf 'devices { use_devicesfile = 0 global_filter = [ "r|.*|" ] }\n' > "$LVM_SYSTEM_DIR/lvm.conf"
+pvs
+./script_passport_v4.sh test-empty/empty.txt
+echo "exit=$?"
+grep -A2 '^=== LVM' test-empty/empty.txt
+unset LVM_SYSTEM_DIR
+pvs
+
+Отчёт: test-empty/empty.txt
+exit=0
+=== LVM ===
+LVM не используется
+  PV         VG   Fmt  Attr PSize  PFree   
+  /dev/sdc1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sdd1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sde1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdf1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdg1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdh1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdi1  gr01 lvm2 a--  <2.00g   <1.99g

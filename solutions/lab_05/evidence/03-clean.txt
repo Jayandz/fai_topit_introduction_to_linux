@@ -1,0 +1,12 @@
+# docker rmi my_ubuntu_nano; docker images; docker ps -a
+
+Untagged: my_ubuntu_nano:latest
+Deleted: sha256:01925a7cf77c1b8cecbac4fa301231884362e387f66f8399d12cc6a2d175a4f1
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest            8c1bdbe92e92       25.9kB         9.49kB        
+my-ubuntu:1.0                 72f470168f49        119MB         30.1MB        
+mysql:8.0                     7dcddc01f13b        1.1GB          249MB        
+nginx:latest                  de707b1306d4        255MB         69.8MB        
+ubuntu:latest                 a8417def3fc3        163MB         45.9MB        
+wordpress:6.8-php8.3-apache   30bff39330d1       1.06GB          272MB        
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

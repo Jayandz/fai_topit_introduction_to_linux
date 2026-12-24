@@ -1,0 +1,32 @@
+# docker create --name web1 nginx
+docker ps
+docker ps -a
+docker start web1
+docker ps
+docker stop web1
+docker ps -a
+docker run -d --name web2 nginx
+docker run --rm ubuntu echo 'Hello, Docker!'
+docker run -d --name web3 --memory=256m --cpus=0.5 nginx
+docker ps -a
+
+44e1861a03f986d25a8f1c716f395d9dc2fce611488e0e74f356613023aaf4a0
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS     NAMES
+44e1861a03f9   nginx         "/docker-entrypoint.…"   1 second ago    Created                              web1
+0e3a49a37f9e   hello-world   "/hello"                 3 minutes ago   Exited (0) 3 minutes ago             condescending_lalande
+web1
+CONTAINER ID   IMAGE     COMMAND                  CREATED        STATUS                  PORTS     NAMES
+44e1861a03f9   nginx     "/docker-entrypoint.…"   1 second ago   Up Less than a second   80/tcp    web1
+web1
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                              PORTS     NAMES
+44e1861a03f9   nginx         "/docker-entrypoint.…"   2 seconds ago   Exited (0) Less than a second ago             web1
+0e3a49a37f9e   hello-world   "/hello"                 3 minutes ago   Exited (0) 3 minutes ago                      condescending_lalande
+c592fecace7709368edd68146594cd2a98301284d4987720f9465f55005a1fd8
+Hello, Docker!
+fca529771ee312af6bff5e85eec9b1f9b86c42d4807e8775fbdc81111b14a6ed
+CONTAINER ID   IMAGE         COMMAND                  CREATED                  STATUS                     PORTS     NAMES
+fca529771ee3   nginx         "/docker-entrypoint.…"   Less than a second ago   Up Less than a second      80/tcp    web3
+c592fecace77   nginx         "/docker-entrypoint.…"   2 seconds ago            Up 2 seconds               80/tcp    web2
+44e1861a03f9   nginx         "/docker-entrypoint.…"   4 seconds ago            Exited (0) 2 seconds ago             web1
+0e3a49a37f9e   hello-world   "/hello"                 3 minutes ago            Exited (0) 3 minutes ago             condescending_lalande

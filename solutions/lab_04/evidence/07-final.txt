@@ -1,0 +1,162 @@
+# cd /opt/lab_04
+mkdir -p final
+cd final
+../script_passport_v4.sh
+../script_passport_v4.sh PASSPORT/second.txt
+lsblk -f
+sed -n '/^=== Диски/,$p' PASSPORT/inventory.txt
+wc -l PASSPORT/log/report.log
+cat PASSPORT/log/report.log
+find PASSPORT/tmp -mindepth 1 | wc -l
+test "$(grep -c 'vol[123] (ext4.*| смонтировано' PASSPORT/inventory.txt)" = 3
+
+Отчёт: PASSPORT/inventory.txt
+Отчёт: PASSPORT/second.txt
+NAME                        FSTYPE      FSVER    LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                                                          
+|-sda1                      ext4        1.0            6dc95f3d-91c7-48df-aff6-50ad63305a31     12.1G    29% /
+|-sda2                                                                                                       
+`-sda5                      swap        1              42e15882-22b6-4b72-a5a6-ef8ecc6218b9                  [SWAP]
+sdb                                                                                                          
+`-sdb1                      ext4        1.0            c8ca40c0-ad1e-4d0f-bcf6-008903c0bf10      1.9G     0% /mnt/disk1
+sdc                                                                                                          
+`-sdc1                      LVM2_member LVM2 001       qNBsCc-ZRjE-bOlE-V4MM-js51-t4pG-E80aRF                
+  `-gr01-lv_linear          ext4        1.0            757d63f7-39a9-4c85-b54f-390739946e6e      3.7G     0% /mnt/vol1
+sdd                                                                                                          
+`-sdd1                      LVM2_member LVM2 001       aLmvGz-CbUm-pDue-OWtA-121e-TfLQ-jGmxM8                
+  `-gr01-lv_linear          ext4        1.0            757d63f7-39a9-4c85-b54f-390739946e6e      3.7G     0% /mnt/vol1
+sde                                                                                                          
+`-sde1                      LVM2_member LVM2 001       V0Fp7s-uQUk-jUf3-UgPp-9Slm-fxDx-1bCrkq                
+  `-gr02-lv_stripe          ext4        1.0            ff031729-0176-4d62-adcd-e5aede30371d      3.6G     0% /mnt/vol2
+sdf                                                                                                          
+`-sdf1                      LVM2_member LVM2 001       DTanam-qv3R-su1h-7C7J-rn75-1P3P-v4q0o1                
+  `-gr02-lv_stripe          ext4        1.0            ff031729-0176-4d62-adcd-e5aede30371d      3.6G     0% /mnt/vol2
+sdg                                                                                                          
+`-sdg1                      LVM2_member LVM2 001       96BaHj-cgjr-sZ12-8fwA-OXLv-2GMD-MI9X8d                
+  |-gr03-lv_mirror_rmeta_0                                                                                   
+  | `-gr03-lv_mirror        ext4        1.0            6c1394c6-fce3-4e29-926d-b8248630755b    905.9M     0% /mnt/vol3
+  `-gr03-lv_mirror_rimage_0                                                                                  
+    `-gr03-lv_mirror        ext4        1.0            6c1394c6-fce3-4e29-926d-b8248630755b    905.9M     0% /mnt/vol3
+sdh                                                                                                          
+`-sdh1                      LVM2_member LVM2 001       U7rJ9r-38NF-y8GB-IOxi-xjIv-OkaZ-iEwM2V                
+  |-gr03-lv_mirror_rmeta_1                                                                                   
+  | `-gr03-lv_mirror        ext4        1.0            6c1394c6-fce3-4e29-926d-b8248630755b    905.9M     0% /mnt/vol3
+  `-gr03-lv_mirror_rimage_1                                                                                  
+    `-gr03-lv_mirror        ext4        1.0            6c1394c6-fce3-4e29-926d-b8248630755b    905.9M     0% /mnt/vol3
+sdi                                                                                                          
+`-sdi1                      LVM2_member LVM2 001       VBZSVX-0z3B-8vTl-WNNq-kcdt-vHh7-qKY3Rb                
+  `-gr01-lv_linear          ext4        1.0            757d63f7-39a9-4c85-b54f-390739946e6e      3.7G     0% /mnt/vol1
+sr0                                                                                                          
+=== Диски ===
+Устройство | Байт | Байт в секторе | Секторов | Модель
+/dev/sda | 21474836480 | 512 | 41943040 | VBOX HARDDISK
+/dev/sdb | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sdc | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sdd | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sde | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sdf | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sdg | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sdh | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+/dev/sdi | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+
+=== Разделы ===
+NAME="/dev/sda" TYPE="disk" PKNAME="—" SIZE="20G" PTTYPE="dos" PARTUUID="—"
+NAME="/dev/sda1" TYPE="part" PKNAME="/dev/sda" SIZE="18.9G" PTTYPE="dos" PARTUUID="a2c8d76b-01"
+NAME="/dev/sda2" TYPE="part" PKNAME="/dev/sda" SIZE="1K" PTTYPE="dos" PARTUUID="a2c8d76b-02"
+NAME="/dev/sda5" TYPE="part" PKNAME="/dev/sda" SIZE="1.1G" PTTYPE="dos" PARTUUID="a2c8d76b-05"
+NAME="/dev/sdb" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdb1" TYPE="part" PKNAME="/dev/sdb" SIZE="2G" PTTYPE="gpt" PARTUUID="781aa0fc-4175-4e4e-b1ae-4054cf73a1a9"
+NAME="/dev/sdc" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdc1" TYPE="part" PKNAME="/dev/sdc" SIZE="2G" PTTYPE="gpt" PARTUUID="18c7b609-4b95-4fe5-80e4-53173ba67ccd"
+NAME="/dev/sdd" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdd1" TYPE="part" PKNAME="/dev/sdd" SIZE="2G" PTTYPE="gpt" PARTUUID="b479553a-1ba5-4e2c-9632-c7521de47bc1"
+NAME="/dev/sde" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sde1" TYPE="part" PKNAME="/dev/sde" SIZE="2G" PTTYPE="gpt" PARTUUID="df3c75ff-8f55-4c80-809c-2fbb05ff4cc4"
+NAME="/dev/sdf" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdf1" TYPE="part" PKNAME="/dev/sdf" SIZE="2G" PTTYPE="gpt" PARTUUID="a0da88be-63d2-409e-83d1-2578c67f2d48"
+NAME="/dev/sdg" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdg1" TYPE="part" PKNAME="/dev/sdg" SIZE="2G" PTTYPE="gpt" PARTUUID="d68c1f15-7a7b-49f7-acb6-f3aa833c51e4"
+NAME="/dev/sdh" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdh1" TYPE="part" PKNAME="/dev/sdh" SIZE="2G" PTTYPE="gpt" PARTUUID="1306085a-2f37-423d-9bcb-83bd00cc7d49"
+NAME="/dev/sdi" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdi1" TYPE="part" PKNAME="/dev/sdi" SIZE="2G" PTTYPE="gpt" PARTUUID="01fd2ba0-82da-4beb-9dd0-db6ae8aa546e"
+
+=== Файловые системы ===
+NAME="/dev/sda" FSTYPE="—" UUID="—" LABEL="—" SIZE="20G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sda1" FSTYPE="ext4" UUID="6dc95f3d-91c7-48df-aff6-50ad63305a31" LABEL="—" SIZE="18.9G" FSSIZE="18.5G" FSUSED="5.5G" FSUSE%="30%"
+NAME="/dev/sda2" FSTYPE="—" UUID="—" LABEL="—" SIZE="1K" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sda5" FSTYPE="swap" UUID="42e15882-22b6-4b72-a5a6-ef8ecc6218b9" LABEL="—" SIZE="1.1G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdb" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdb1" FSTYPE="ext4" UUID="c8ca40c0-ad1e-4d0f-bcf6-008903c0bf10" LABEL="—" SIZE="2G" FSSIZE="1.9G" FSUSED="284K" FSUSE%="0%"
+NAME="/dev/sdc" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdc1" FSTYPE="LVM2_member" UUID="qNBsCc-ZRjE-bOlE-V4MM-js51-t4pG-E80aRF" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/mapper/gr01-lv_linear" FSTYPE="ext4" UUID="757d63f7-39a9-4c85-b54f-390739946e6e" LABEL="—" SIZE="4G" FSSIZE="3.9G" FSUSED="800K" FSUSE%="0%"
+NAME="/dev/sdd" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdd1" FSTYPE="LVM2_member" UUID="aLmvGz-CbUm-pDue-OWtA-121e-TfLQ-jGmxM8" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sde" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sde1" FSTYPE="LVM2_member" UUID="V0Fp7s-uQUk-jUf3-UgPp-9Slm-fxDx-1bCrkq" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/mapper/gr02-lv_stripe" FSTYPE="ext4" UUID="ff031729-0176-4d62-adcd-e5aede30371d" LABEL="—" SIZE="4G" FSSIZE="3.9G" FSUSED="1M" FSUSE%="0%"
+NAME="/dev/sdf" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdf1" FSTYPE="LVM2_member" UUID="DTanam-qv3R-su1h-7C7J-rn75-1P3P-v4q0o1" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdg" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdg1" FSTYPE="LVM2_member" UUID="96BaHj-cgjr-sZ12-8fwA-OXLv-2GMD-MI9X8d" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/mapper/gr03-lv_mirror_rmeta_0" FSTYPE="—" UUID="—" LABEL="—" SIZE="4M" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/mapper/gr03-lv_mirror" FSTYPE="ext4" UUID="6c1394c6-fce3-4e29-926d-b8248630755b" LABEL="—" SIZE="1G" FSSIZE="973.4M" FSUSED="284K" FSUSE%="0%"
+NAME="/dev/mapper/gr03-lv_mirror_rimage_0" FSTYPE="—" UUID="—" LABEL="—" SIZE="1G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdh" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdh1" FSTYPE="LVM2_member" UUID="U7rJ9r-38NF-y8GB-IOxi-xjIv-OkaZ-iEwM2V" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/mapper/gr03-lv_mirror_rmeta_1" FSTYPE="—" UUID="—" LABEL="—" SIZE="4M" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/mapper/gr03-lv_mirror_rimage_1" FSTYPE="—" UUID="—" LABEL="—" SIZE="1G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdi" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdi1" FSTYPE="LVM2_member" UUID="VBZSVX-0z3B-8vTl-WNNq-kcdt-vHh7-qKY3Rb" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sr0" FSTYPE="—" UUID="—" LABEL="—" SIZE="1024M" FSSIZE="—" FSUSED="—" FSUSE%="—"
+
+=== Занятое место (df) ===
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/sda1                  ext4   19G  5.5G   13G  32% /
+/dev/mapper/gr03-lv_mirror ext4  974M  284K  906M   1% /mnt/vol3
+/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr01-lv_linear ext4  3.9G  800K  3.7G   1% /mnt/vol1
+/dev/sdb1                  ext4  2.0G  284K  1.9G   1% /mnt/disk1
+
+=== Точки монтирования ===
+/dev/sda1 / ext4 rw,relatime,errors=remount-ro
+/dev/mapper/gr03-lv_mirror /mnt/vol3 ext4 rw,relatime
+/dev/mapper/gr02-lv_stripe /mnt/vol2 ext4 rw,relatime,stripe=32
+/dev/mapper/gr01-lv_linear /mnt/vol1 ext4 rw,relatime
+/dev/sdb1 /mnt/disk1 ext4 rw,relatime
+
+=== Сверка с fstab ===
+UUID=6dc95f3d-91c7-48df-aff6-50ad63305a31 -> / (ext4, errors=remount-ro) | смонтировано
+/dev/sr0 -> /media/cdrom0 (udf,iso9660, user,noauto) | не смонтировано по записи fstab
+UUID=757d63f7-39a9-4c85-b54f-390739946e6e -> /mnt/vol1 (ext4, defaults,nofail) | смонтировано
+UUID=ff031729-0176-4d62-adcd-e5aede30371d -> /mnt/vol2 (ext4, defaults,nofail) | смонтировано
+UUID=6c1394c6-fce3-4e29-926d-b8248630755b -> /mnt/vol3 (ext4, defaults,nofail) | смонтировано
+
+=== LVM ===
+  PV | VG | PSize | PFree | PV UUID
+  /dev/sdc1 | gr01 | <2.00g | 0  | qNBsCc-ZRjE-bOlE-V4MM-js51-t4pG-E80aRF
+  /dev/sdd1 | gr01 | <2.00g | 0  | aLmvGz-CbUm-pDue-OWtA-121e-TfLQ-jGmxM8
+  /dev/sde1 | gr02 | <2.00g | 0  | V0Fp7s-uQUk-jUf3-UgPp-9Slm-fxDx-1bCrkq
+  /dev/sdf1 | gr02 | <2.00g | 0  | DTanam-qv3R-su1h-7C7J-rn75-1P3P-v4q0o1
+  /dev/sdg1 | gr03 | <2.00g | 1016.00m | 96BaHj-cgjr-sZ12-8fwA-OXLv-2GMD-MI9X8d
+  /dev/sdh1 | gr03 | <2.00g | 1016.00m | U7rJ9r-38NF-y8GB-IOxi-xjIv-OkaZ-iEwM2V
+  /dev/sdi1 | gr01 | <2.00g | <1.99g | VBZSVX-0z3B-8vTl-WNNq-kcdt-vHh7-qKY3Rb
+  VG | #PV | #LV | VSize | VFree | Ext
+  gr01 | 3 | 1 | <5.99g | <1.99g | 4.00m
+  gr02 | 2 | 1 | 3.99g | 0  | 4.00m
+  gr03 | 2 | 1 | 3.99g | 1.98g | 4.00m
+  VG | LV | LSize | Attr | Type | Cpy%Sync | Devices
+  gr01 | lv_linear | 4.00g | -wi-ao---- | linear |  | /dev/sdc1(0)
+  gr01 | lv_linear | 4.00g | -wi-ao---- | linear |  | /dev/sdd1(0)
+  gr01 | lv_linear | 4.00g | -wi-ao---- | linear |  | /dev/sdi1(0)
+  gr02 | lv_stripe | 3.99g | -wi-ao---- | striped |  | /dev/sde1(0),/dev/sdf1(0)
+  gr03 | lv_mirror | 1.00g | rwi-aor--- | raid1 | 100.00 | lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  gr03 | [lv_mirror_rimage_0] | 1.00g | iwi-aor--- | linear |  | /dev/sdg1(1)
+  gr03 | [lv_mirror_rimage_1] | 1.00g | iwi-aor--- | linear |  | /dev/sdh1(1)
+  gr03 | [lv_mirror_rmeta_0] | 4.00m | ewi-aor--- | linear |  | /dev/sdg1(0)
+  gr03 | [lv_mirror_rmeta_1] | 4.00m | ewi-aor--- | linear |  | /dev/sdh1(0)
+2 PASSPORT/log/report.log
+Скрипт был запущен: 2026-12-17 08:58:51; формат=v4; пользователь=ymi; отчёт=PASSPORT/inventory.txt
+Скрипт был запущен: 2026-12-17 08:58:55; формат=v4; пользователь=ymi; отчёт=PASSPORT/second.txt
+0

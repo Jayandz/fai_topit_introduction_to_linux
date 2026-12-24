@@ -1,0 +1,23 @@
+#!/bin/bash
+if ! which bc >/dev/null 2>&1; then
+    echo 'Установите bc: sudo apt install bc' >&2
+    exit 1
+fi
+operations=10000
+calculate() {
+    bc >/dev/null <<EOF
+scale=10
+for (i=0; i<$operations; i++) { 1.2345678901 * 1.2345678901; }
+EOF
+}
+start=$(date +%s%N)
+calculate || exit 1
+finish=$(date +%s%N)
+nanoseconds=$((finish - start))
+if [ "$nanoseconds" -le 0 ]; then
+    echo 'Недостаточная точность таймера' >&2
+    exit 1
+fi
+seconds=$(echo "scale=10; $nanoseconds / 1000000000" | bc)
+flops=$(echo "scale=2; $operations * 1000000000 / $nanoseconds" | bc)
+printf 'Умножений: %s\nВремя, с: %s\nFLOPS: %s\n' "$operations" "$seconds" "$flops"

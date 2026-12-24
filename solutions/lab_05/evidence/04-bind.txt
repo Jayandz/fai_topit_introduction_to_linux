@@ -1,0 +1,22 @@
+# test ! -e /tmp/realdir
+mkdir /tmp/realdir
+echo 'file from Debian' > /tmp/realdir/host.txt
+docker run -d --name d1 -v /tmp/realdir:/app ubuntu sleep infinity
+docker exec d1 ls /app
+docker exec d1 cat /app/host.txt
+docker exec d1 sh -c 'echo "file from d1" > /app/guest.txt'
+cat /tmp/realdir/guest.txt
+docker cp /tmp/realdir/host.txt d1:/tmp/copied.txt
+docker cp d1:/tmp/copied.txt /tmp/realdir/returned.txt
+sha256sum /tmp/realdir/{host,returned}.txt
+docker rm -f d1
+cat /tmp/realdir/guest.txt
+
+e621092822a899a9411ce8b514ea7a64484264ae85c4acb2cfdc8a989eb681a8
+host.txt
+file from Debian
+file from d1
+0adb3561ad48c88884af06744dee5386a96d9310775be0877673c132518e49f5  /tmp/realdir/host.txt
+0adb3561ad48c88884af06744dee5386a96d9310775be0877673c132518e49f5  /tmp/realdir/returned.txt
+d1
+file from d1

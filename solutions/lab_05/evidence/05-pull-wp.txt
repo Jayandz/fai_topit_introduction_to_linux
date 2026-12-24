@@ -1,0 +1,7 @@
+# cat /opt/lab_05/wp.log; docker image inspect wordpress:6.8-php8.3-apache -f "{{.Id}}"
+
+6.8-php8.3-apache: Pulling from library/wordpress
+Digest: sha256:30bff39330d1693b0ce13d32fc9b7bb67193064f040b7d60d3494e136fa599d4
+Status: Downloaded newer image for wordpress:6.8-php8.3-apache
+docker.io/library/wordpress:6.8-php8.3-apache
+sha256:30bff39330d1693b0ce13d32fc9b7bb67193064f040b7d60d3494e136fa599d4

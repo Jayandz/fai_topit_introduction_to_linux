@@ -1,0 +1,10 @@
+# cd /opt/lab_05
+cat PASSPORT/log/report.log
+printf 'Temporary entries: '
+find PASSPORT/tmp -mindepth 1 | wc -l
+
+Скрипт был запущен: 2026-12-17 08:58:47; формат=v5; пользователь=ymi; отчёт=PASSPORT/without-docker.txt
+Скрипт был запущен: 2026-12-24 00:09:14; формат=v5; пользователь=ymi; отчёт=PASSPORT/with-docker.txt
+Скрипт был запущен: 2026-12-24 00:09:22; формат=v5; пользователь=ymi; отчёт=PASSPORT/without-containers.txt
+Скрипт был запущен: 2026-12-24 00:09:24; формат=v5; пользователь=ymi; отчёт=PASSPORT/stopped-docker.txt
+Temporary entries: 0

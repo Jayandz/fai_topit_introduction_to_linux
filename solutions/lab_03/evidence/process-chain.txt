@@ -1,0 +1,13 @@
+$ p=2223; while [ "$p" -ge 1 ]; do ps -o pid,ppid,user,stat,comm -p "$p"; p=$(ps -o ppid= -p "$p" | xargs); done; pstree -sp 2223
+    PID    PPID USER     STAT COMMAND
+   2223    2123 ymi      Ss+  bash
+    PID    PPID USER     STAT COMMAND
+   2123    2113 ymi      S    sshd-session
+    PID    PPID USER     STAT COMMAND
+   2113    1475 root     Ss   sshd-session
+    PID    PPID USER     STAT COMMAND
+   1475       1 root     Ss   sshd
+    PID    PPID USER     STAT COMMAND
+      1       0 root     Ss   systemd
+systemd(1)---sshd(1475)---sshd-session(2113)---sshd-session(2123)---bash(2223)
+[exit 0]

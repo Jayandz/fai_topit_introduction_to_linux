@@ -1,0 +1,25 @@
+$ cd /home/ymi/lab3-dec03/audit.Eh3XhMcK; env -u SUDO_USER /home/ymi/lab3-dec03/script_passport_v3.sh
+Отчёт: PASSPORT/inventory.txt
+[exit 0]
+
+$ cd /home/ymi/lab3-dec03/audit.Eh3XhMcK; /home/ymi/lab3-dec03/script_passport_v3.sh PASSPORT/inventory-sudo.txt
+Password requested via sudo.
+Отчёт: PASSPORT/inventory-sudo.txt
+[exit 0]
+
+$ runuser -u u4 -- /opt/lab_03_dec03/script_passport_v3.sh
+Ошибка: Нужны права root или членство в sudo с рабочим sudo.
+[exit 1]
+
+$ /home/ymi/lab3-dec03/script_passport_v3.sh -h; lastlog2 -u mla-1; lslogins --noheadings --output LAST-LOGIN mla-1
+Использование: /home/ymi/lab3-dec03/script_passport_v3.sh [файл_отчёта] | -h
+Username         Port     From                                       Latest 
+mla-1            ssh      10.0.2.2                                   Thu Dec  3 12:26:46 +0300 2026
+Last login:                         08:51                               
+
+Last logs:
+
+[exit 0]
+
+$ find /home/ymi/lab3-dec03/audit.Eh3XhMcK/PASSPORT/tmp -mindepth 1 -print
+[exit 0]

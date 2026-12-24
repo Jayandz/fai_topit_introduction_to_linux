@@ -1,0 +1,7 @@
+#!/bin/bash
+# Запись каждые две секунды; журнал принадлежит запустившему пользователю.
+while true; do
+    parent=$(ps -o ppid= -p "$$" | tr -d ' ')
+    printf '%s PID=%s PPID=%s\n' "$(date '+%F %T')" "$$" "$parent" >> "$HOME/script32.log"
+    sleep 2
+done

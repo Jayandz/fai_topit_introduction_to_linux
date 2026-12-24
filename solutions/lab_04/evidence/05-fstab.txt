@@ -1,0 +1,44 @@
+# test ! -e /etc/fstab.before-lab4
+cp -p /etc/fstab /etc/fstab.before-lab4
+for i in 1 2 3; do
+    dev=$(findmnt -no SOURCE /mnt/vol$i)
+    uuid=$(blkid -s UUID -o value "$dev")
+    test -n "$uuid"
+    printf 'UUID=%s /mnt/vol%s ext4 defaults,nofail 0 2\n' "$uuid" "$i" >> /etc/fstab
+done
+cat /etc/fstab
+systemctl daemon-reload
+umount /mnt/vol1 /mnt/vol2 /mnt/vol3
+mount -av
+findmnt --verify
+cat /proc/sys/kernel/random/boot_id
+
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda1 during installation
+UUID=6dc95f3d-91c7-48df-aff6-50ad63305a31 /               ext4    errors=remount-ro 0       1
+# swap was on /dev/sda5 during installation
+UUID=42e15882-22b6-4b72-a5a6-ef8ecc6218b9 none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+UUID=757d63f7-39a9-4c85-b54f-390739946e6e /mnt/vol1 ext4 defaults,nofail 0 2
+UUID=ff031729-0176-4d62-adcd-e5aede30371d /mnt/vol2 ext4 defaults,nofail 0 2
+UUID=6c1394c6-fce3-4e29-926d-b8248630755b /mnt/vol3 ext4 defaults,nofail 0 2
+/                        : ignored
+none                     : ignored
+/media/cdrom0            : ignored
+/mnt/vol1                : successfully mounted
+/mnt/vol2                : successfully mounted
+/mnt/vol3                : successfully mounted
+/media/cdrom0
+   [W] cannot detect on-disk filesystem type (No medium found)
+
+0 parse errors, 0 errors, 1 warning
+d1b116c3-780d-42bb-826b-615ddb223d4c

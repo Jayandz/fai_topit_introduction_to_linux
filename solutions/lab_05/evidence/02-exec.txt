@@ -1,0 +1,9 @@
+# docker exec -it web2 bash
+
+root@c592fecace77:/# pwd
+/
+root@c592fecace77:/# ls /
+bin   dev		   docker-entrypoint.sh  home  lib64  mnt  proc  run   srv  tmp  var
+boot  docker-entrypoint.d  etc			 lib   media  opt  root  sbin  sys  usr
+root@c592fecace77:/# exit
+exit

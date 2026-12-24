@@ -1,0 +1,16 @@
+# cd /opt/lab_05
+systemctl stop docker.service docker.socket
+systemctl is-active docker.service docker.socket || true
+command -v docker
+./script_passport_v5.sh PASSPORT/stopped-docker.txt
+echo "exit=$?"
+sed -n '/^=== Docker ===/,$p' PASSPORT/stopped-docker.txt
+grep -q '^Docker установлен, служба не запущена$' PASSPORT/stopped-docker.txt
+
+inactive
+inactive
+/usr/bin/docker
+Отчёт: PASSPORT/stopped-docker.txt
+exit=0
+=== Docker ===
+Docker установлен, служба не запущена

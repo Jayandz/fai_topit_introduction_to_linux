@@ -1,0 +1,61 @@
+# rootdev=$(findmnt -no SOURCE /)
+echo "$rootdev"
+tune2fs -l "$rootdev"
+df -i /
+df -h /
+
+/dev/sda1
+tune2fs 1.47.2 (1-Jan-2025)
+Filesystem volume name:   <none>
+Last mounted on:          /
+Filesystem UUID:          6dc95f3d-91c7-48df-aff6-50ad63305a31
+Filesystem magic number:  0xEF53
+Filesystem revision #:    1 (dynamic)
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+Filesystem flags:         signed_directory_hash 
+Default mount options:    user_xattr acl
+Filesystem state:         clean
+Errors behavior:          Continue
+Filesystem OS type:       Linux
+Inode count:              1240320
+Block count:              4960256
+Reserved block count:     248012
+Overhead clusters:        121900
+Free blocks:              3410513
+Free inodes:              1083480
+First block:              0
+Block size:               4096
+Fragment size:            4096
+Group descriptor size:    64
+Reserved GDT blocks:      1024
+Blocks per group:         32768
+Fragments per group:      32768
+Inodes per group:         8160
+Inode blocks per group:   510
+Flex block group size:    16
+Filesystem created:       Fri Sep 25 17:15:06 2026
+Last mount time:          Thu Dec 17 08:48:31 2026
+Last write time:          Thu Dec 17 08:48:27 2026
+Mount count:              7
+Maximum mount count:      -1
+Last checked:             Fri Sep 25 17:15:06 2026
+Check interval:           0 (<none>)
+Lifetime writes:          12 GB
+Reserved blocks uid:      0 (user root)
+Reserved blocks gid:      0 (group root)
+First inode:              11
+Inode size:               256
+Required extra isize:     32
+Desired extra isize:      32
+Journal inode:            8
+Default directory hash:   half_md4
+Directory Hash Seed:      93d6b38d-d6d2-4020-ab21-88c8bf502918
+Journal backup:           inode blocks
+Checksum type:            crc32c
+Checksum:                 0x8df1269f
+Checksum seed:            0x26ee356f
+Orphan file inode:        12
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/sda1      1240320 156980 1083340   13% /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        19G  5.5G   13G  32% /

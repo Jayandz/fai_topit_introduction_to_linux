@@ -1,0 +1,13 @@
+# docker ps -a
+if IFS= read -rp "I AM SURE > " answer && [ "$answer" = "I AM SURE" ]; then docker ps -aq | xargs -r docker rm -f; else echo CANCELED; fi
+echo "exit=$?"
+docker ps -a
+Input: < I AM SURE>
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES
+9021dcebbd30   nginx     "/docker-entrypoint.…"   1 second ago    Up 1 second    80/tcp    test2
+b3f85b7a1e76   nginx     "/docker-entrypoint.…"   2 seconds ago   Up 2 seconds   80/tcp    test1
+CANCELED
+exit=0
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES
+9021dcebbd30   nginx     "/docker-entrypoint.…"   1 second ago    Up 1 second    80/tcp    test2
+b3f85b7a1e76   nginx     "/docker-entrypoint.…"   2 seconds ago   Up 2 seconds   80/tcp    test1

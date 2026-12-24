@@ -1,0 +1,111 @@
+$ bash /home/ymi/lab3-dec03/setup.sh /home/ymi/lab3-dec03
+
+=== script31 ===
+Создан u1
+Создан u2
+Создан u3
+Создан u4
+Создан u5
+u1 уже существует, пропускаю.
+u2 уже существует, пропускаю.
+u3 уже существует, пропускаю.
+u4 уже существует, пропускаю.
+u5 уже существует, пропускаю.
+Bad argument exit: 1
+Unprivileged exit: 1
+
+=== project and accounts ===
+uid=1002(u1) gid=1002(u1) groups=1002(u1),100(users),1007(project)
+uid=1003(u2) gid=1003(u2) groups=1003(u2),100(users),1007(project)
+u1:x:1002:1002::/home/u1:/bin/bash
+u2:x:1003:1003::/home/u2:/bin/bash
+u3:x:1004:1004::/home/u3:/bin/bash
+u4:x:1005:1005::/home/u4:/bin/bash
+u5:x:1006:1006::/home/u5:/bin/bash
+project:x:1007:u1,u2
+u1:x:1002:
+u2:x:1003:
+u3:x:1004:
+u4:x:1005:
+u5:x:1006:
+Nonempty hashes: yes; equal: no
+uid=1002(u1) gid=1002(u1) groups=1002(u1),100(users),1007(project)
+
+=== Local TTY and groups ===
+/dev/tty2
+uid=1004(u3) gid=1004(u3) groups=1004(u3),100(users)
+uid=1004(u3) gid=1004(u3) groups=1004(u3),100(users)
+uid=1004(u3) gid=1004(u3) groups=1004(u3),100(users),1007(project)
+
+=== /DATA ===
+original
+original
+edited
+
+=== /DATA/sec1 ===
+
+=== /DATA/sec2 ===
+u4:
+sec2-original
+sec2-edit
+u5:
+sec2-original
+sec2-edit
+
+=== SUID and final permissions ===
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/fusermount3
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/newgrp
+/usr/bin/ntfs-3g
+/usr/bin/passwd
+/usr/bin/pkexec
+/usr/bin/su
+/usr/bin/sudo
+/usr/bin/umount
+drwxrwsr-x 2775 root:project /DATA
+drwxrwsrwt 3777 root:root /DATA/sec1
+drwxr-s--- 2750 u1:sec2read /DATA/sec2
+drwxr-sr-x 2755 root:root /DATA/sec3
+-rw-rw-r-- 664 u2:project /DATA/lab3-dec03.txt
+-rw-r--r-- 644 u1:root /DATA/sec1/lab3-u1.txt
+-rw-r--r-- 644 u3:root /DATA/sec1/lab3-u3-renamed.txt
+-rw-r----- 640 u1:sec2read /DATA/sec2/lab3-dec03.txt
+-rwsr-xr-x 4755 u1:u1 /DATA/sec3/nano
+
+=== sudo and packages ===
+/usr/bin/sudo
+/usr/bin/htop
+/home/ymi/lab3-dec03/sudoers-u1: parsed OK
+/etc/sudoers: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/u1: parsed OK
+uid=1001(mla-1) gid=1001(mla-1) groups=1001(mla-1),27(sudo),100(users)
+Matching Defaults entries for mla-1 on kill:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin, use_pty
+
+User mla-1 may run the following commands on kill:
+    (ALL : ALL) ALL
+warn: The home directory `/home/u1' already exists.  Not touching this directory.
+Использование: ./script31 количество начальный_номер
+Запустите скрипт через sudo.
++ cat /DATA/lab3-dec03.txt
++ echo edited
++ touch /DATA/lab3-u1-delete.txt
++ rm /DATA/lab3-u1-delete.txt
+touch: cannot touch '/DATA/lab3-u4-denied.txt': Permission denied
+mv: cannot move '/DATA/sec1/lab3-u1.txt' to '/DATA/sec1/lab3-forbidden.txt': Operation not permitted
+rm: cannot remove '/DATA/sec1/lab3-u3.txt': Operation not permitted
++ umask 027
++ echo sec2-original
++ echo sec2-edit
++ touch /DATA/sec2/lab3-delete.txt
++ rm /DATA/sec2/lab3-delete.txt
+bash: line 1: /DATA/sec2/lab3-dec03.txt: Permission denied
+rm: cannot remove '/DATA/sec2/lab3-dec03.txt': Permission denied
+bash: line 1: /DATA/sec2/lab3-dec03.txt: Permission denied
+rm: cannot remove '/DATA/sec2/lab3-dec03.txt': Permission denied
+ls: cannot open directory '/DATA/sec2': Permission denied
+[exit 0]

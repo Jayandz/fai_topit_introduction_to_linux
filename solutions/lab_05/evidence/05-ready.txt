@@ -1,0 +1,22 @@
+# for i in {1..70}; do
+    if docker exec wp_db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT 1"' 2>/dev/null; then break; fi
+    sleep 2
+done
+docker exec wp_web getent hosts wp_db
+curl -sSI http://localhost:8080
+curl -fsSL http://127.0.0.1:8080 | grep -i '<title>'
+
+1
+1
+172.18.0.2      wp_db
+HTTP/1.1 302 Found
+Date: Thu, 17 Dec 2026 07:08:06 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+X-Redirect-By: WordPress
+Location: http://localhost:8080/wp-admin/install.php
+Content-Type: text/html; charset=UTF-8
+
+	<title>WordPress &rsaquo; Installation</title>

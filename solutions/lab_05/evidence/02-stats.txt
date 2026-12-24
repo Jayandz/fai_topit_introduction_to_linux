@@ -1,0 +1,18 @@
+# docker stats --no-stream
+docker inspect web3 | grep -E '"(IPAddress|Memory|NanoCpus)"'
+hostname
+docker ps -a
+
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O     PIDS
+fca529771ee3   web3      0.00%     3.344MiB / 256MiB     1.31%     2.58kB / 126B   0B / 12.3kB   3
+c592fecace77   web2      0.00%     3.398MiB / 2.909GiB   0.11%     2.96kB / 126B   0B / 12.3kB   3
+            "Memory": 268435456,
+            "NanoCpus": 500000000,
+                    "IPAddress": "172.17.0.3",
+itmo45
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                      PORTS     NAMES
+592429b25317   ubuntu        "bash"                   11 seconds ago   Exited (0) 8 seconds ago              u1
+fca529771ee3   nginx         "/docker-entrypoint.…"   11 seconds ago   Up 10 seconds               80/tcp    web3
+c592fecace77   nginx         "/docker-entrypoint.…"   13 seconds ago   Up 12 seconds               80/tcp    web2
+44e1861a03f9   nginx         "/docker-entrypoint.…"   15 seconds ago   Exited (0) 12 seconds ago             web1
+0e3a49a37f9e   hello-world   "/hello"                 3 minutes ago    Exited (0) 3 minutes ago              condescending_lalande

@@ -1,0 +1,18 @@
+# docker rm -f u1 u2 d2new
+docker volume rm my_data
+docker network rm my_network
+docker ps -a
+docker network ls
+docker volume ls
+
+u1
+u2
+d2new
+my_data
+my_network
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+NETWORK ID     NAME      DRIVER    SCOPE
+4a8f2161776a   bridge    bridge    local
+0ae1a9b6bf76   host      host      local
+3d0c7c971860   none      null      local
+DRIVER    VOLUME NAME

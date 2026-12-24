@@ -1,0 +1,8 @@
+# docker run -it --name u1 ubuntu bash
+
+root@592429b25317:/# id
+uid=0(root) gid=0(root) groups=0(root)
+root@592429b25317:/# hostname
+592429b25317
+root@592429b25317:/# exit
+exit

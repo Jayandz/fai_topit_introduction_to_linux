@@ -1,0 +1,17 @@
+=== Информация о хосте ===
+Wed Nov  4 03:31:47 PM MSK 2026
+kill
+
+=== Информация о пользователе ===
+root
+root     seat0        2026-11-03 16:30
+root     tty3         2026-11-03 16:30
+Debian-gdm seat0        2026-11-03 17:13
+Debian-gdm tty1         2026-11-03 17:13
+Debian-gdm seat0        2026-11-04 12:46
+Debian-gdm tty1         2026-11-04 12:46
+
+=== Текущий каталог и список файлов ===
+/root/lab_01_20261104
+PASSPORT
+script_passport.sh

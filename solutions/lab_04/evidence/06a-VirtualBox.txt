@@ -1,0 +1,3 @@
+VMState="running"
+"SATA-7-0"="d8.vdi"
+CurrentSnapshotName="L4-2-before-d6-failure"

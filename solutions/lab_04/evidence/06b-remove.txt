@@ -1,0 +1,10 @@
+# umount /mnt/snap
+lvremove -y /dev/gr01/snap1
+lvs gr01
+vgs gr01
+
+  Logical volume "snap1" successfully removed.
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 4.00g                                                    
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g

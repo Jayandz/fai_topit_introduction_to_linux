@@ -1,0 +1,25 @@
+# TTY 2
+while true; do date >> /mnt/vol1/live.txt; sleep 3; done
+# TTY 1
+vgs gr01
+timeout 4 tail -f /mnt/vol1/live.txt
+sync
+lvcreate -L 1G -s -n snap1 /dev/gr01/lv_linear
+mkdir -p /mnt/snap
+mount -o ro,noload /dev/gr01/snap1 /mnt/snap
+findmnt /mnt/snap
+lvs -o lv_name,origin,lv_size,data_percent gr01
+
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+Thu Dec 17 08:56:43 MSK 2026
+Thu Dec 17 08:56:46 MSK 2026
+Thu Dec 17 08:56:49 MSK 2026
+  Logical volume "snap1" created.
+TARGET    SOURCE                 FSTYPE OPTIONS
+/mnt/snap /dev/mapper/gr01-snap1 ext4   ro,relatime,norecovery
+  LV        Origin    LSize Data% 
+  lv_linear           4.00g       
+  snap1     lv_linear 1.00g 0.01  
+
+# TTY 2: Ctrl+C

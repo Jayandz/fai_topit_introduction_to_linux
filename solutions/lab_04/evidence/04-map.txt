@@ -1,0 +1,39 @@
+# lsblk -d -o NAME,MODEL,SIZE,SERIAL; ls -l /dev/disk/by-path/*ata-* | grep -v part
+
+NAME MODEL          SIZE SERIAL
+sda  VBOX HARDDISK   20G VB99bfe5a2-0cda0a72
+sdb  VBOX HARDDISK    2G VB1851554d-0f24cd2b
+sdc  VBOX HARDDISK    2G VBf24c60cb-9ef9e194
+sdd  VBOX HARDDISK    2G VB4935626a-9e244a0f
+sde  VBOX HARDDISK    2G VBd1e63254-92d88dce
+sdf  VBOX HARDDISK    2G VB38b2f326-17da52eb
+sdg  VBOX HARDDISK    2G VBaadc157e-e0314d8c
+sdh  VBOX HARDDISK    2G VBfd8a44c8-efb2a414
+sdi  VBOX HARDDISK    2G VB844fe60c-ae9df648
+sr0  VBOX CD-ROM   1024M VB0-01f003f6
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:01.1-ata-1 -> ../../sr0
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:01.1-ata-1.0 -> ../../sr0
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-1 -> ../../sda
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-1.0 -> ../../sda
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-2 -> ../../sdb
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-2.0 -> ../../sdb
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-3 -> ../../sdc
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-3.0 -> ../../sdc
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-4 -> ../../sdd
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-4.0 -> ../../sdd
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-5 -> ../../sde
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-5.0 -> ../../sde
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-6 -> ../../sdf
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-6.0 -> ../../sdf
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-7 -> ../../sdg
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-7.0 -> ../../sdg
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-8 -> ../../sdh
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-8.0 -> ../../sdh
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-9 -> ../../sdi
+lrwxrwxrwx 1 root root   9 Dec 17 08:52 /dev/disk/by-path/pci-0000:00:0d.0-ata-9.0 -> ../../sdi
+
+total 0
+drwxr-xr-x 2 root root  80 Dec 17 08:52 by-uuid
+
+total 0
+drwxr-xr-x 2 root root 60 Dec 17 08:52 by-uuid

@@ -1,0 +1,9 @@
+# cd /opt/lab_05
+./script_passport_v5.sh PASSPORT/without-docker.txt
+echo "exit=$?"
+grep -A6 '^=== Docker' PASSPORT/without-docker.txt
+
+Отчёт: PASSPORT/without-docker.txt
+exit=0
+=== Docker ===
+Docker не установлен

@@ -1,0 +1,34 @@
+# for i in {1..240}; do
+    if docker exec wp_db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT 1"' >/dev/null 2>&1 &&
+       curl -fsS --max-time 4 http://127.0.0.1:8080/ -o /dev/null; then
+        break
+    fi
+    sleep 2
+done
+docker exec wp_db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT 1"'
+
+docker ps
+docker stats --no-stream wp_db wp_web
+docker exec wp_web getent hosts wp_db
+docker inspect -f '{{.Name}} id={{.Id}} ports={{json .HostConfig.PortBindings}}' wp_db wp_web
+docker inspect -f '{{.Name}} {{range .Mounts}}{{if eq .Type "bind"}}{{.Source}} -> {{.Destination}}{{end}}{{end}}' wp_db wp_web
+curl -fsSI http://127.0.0.1:8080/ | head -n 5
+
+1
+1
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+80b1e29c767a   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   15 seconds ago   Up 14 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+5c133a6acc5f   mysql:8.0                     "docker-entrypoint.s…"   18 seconds ago   Up 17 seconds   3306/tcp, 33060/tcp                       wp_db
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O         PIDS
+5c133a6acc5f   wp_db     1.31%     420MiB / 512MiB     82.03%    15.7kB / 86.9kB   85.5MB / 14.7MB   39
+80b1e29c767a   wp_web    0.02%     105.5MiB / 512MiB   20.61%    93.4kB / 60.8kB   124MB / 46.7MB    7
+172.18.0.2      wp_db
+/wp_db id=5c133a6acc5f1788dcc7ca0acc714589de38a407e4006752084690f2b9e3aa4a ports={}
+/wp_web id=80b1e29c767a3252e2196c3cc0fb36c02475dd32a643bf8131842050f065e2ff ports={"80/tcp":[{"HostIp":"","HostPort":"8080"}]}
+/wp_db /wp/db_data -> /var/lib/mysql
+/wp_web /wp/wp_data -> /var/www/html/wp-content
+HTTP/1.1 200 OK
+Date: Wed, 23 Dec 2026 21:09:01 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"

@@ -1,0 +1,9 @@
+#!/bin/bash
+result=''
+separator=''
+while IFS= read -r line; do
+    [ "$line" = 'q' ] && break
+    result="${result}${separator}${line}"
+    separator=' '
+done
+printf '%s\n' "$result"

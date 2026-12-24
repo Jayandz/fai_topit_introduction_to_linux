@@ -1,0 +1,5 @@
+$ stat -c '%A %a %U:%G %n' /DATA/sec2/lab3-dec03.txt /etc/sudoers.d/u1; pgrep -af '^/bin/bash /home/ymi/lab3-dec03/script32' || true; sudo -l -U mla-1 /usr/bin/id
+-rw-r----- 640 u1:sec2read /DATA/sec2/lab3-dec03.txt
+-r--r----- 440 root:root /etc/sudoers.d/u1
+/usr/bin/id
+[exit 0]

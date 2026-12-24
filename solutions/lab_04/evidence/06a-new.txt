@@ -1,0 +1,4 @@
+# ls -l /dev/disk/by-path/pci-0000:00:0d.0-ata-8; lsblk -dno NAME,SIZE,SERIAL /dev/sdh; wipefs -n /dev/sdh
+
+lrwxrwxrwx 1 root root 9 Dec 17 08:55 /dev/disk/by-path/pci-0000:00:0d.0-ata-8 -> ../../sdh
+sdh    2G VBbc8d20cc-def8f80c

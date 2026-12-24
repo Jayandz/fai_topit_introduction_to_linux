@@ -1,0 +1,3 @@
+insmod /lib/modules/6.12.111+deb13-amd64/kernel/drivers/net/mii.ko.xz 
+insmod /lib/modules/6.12.111+deb13-amd64/kernel/drivers/net/ethernet/intel/e100.ko.xz 
+e100                   49152  0

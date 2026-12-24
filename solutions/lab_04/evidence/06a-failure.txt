@@ -1,0 +1,81 @@
+# uptime
+lsblk -o NAME,SIZE,FSTYPE,SERIAL,MOUNTPOINT
+findmnt /mnt/vol3 || echo 'vol3 is not mounted'
+journalctl -b --no-pager | grep -Ei 'gr03|lv_mirror|vol3|missing PV' || true
+dmesg | grep -Ei 'gr03|raid1|device-mapper|sdh' || true
+pvs
+vgs
+lvs -a -o+devices
+wipefs -n /dev/sdh
+ls -l /dev/disk/by-path/*ata-8
+
+ 08:55:44 up 0 min,  1 user,  load average: 3.59, 0.81, 0.27
+NAME                SIZE FSTYPE      SERIAL              MOUNTPOINT
+sda                  20G             VB99bfe5a2-0cda0a72 
+|-sda1             18.9G ext4                            /
+|-sda2                1K                                 
+`-sda5              1.1G swap                            [SWAP]
+sdb                   2G             VB1851554d-0f24cd2b 
+`-sdb1                2G ext4                            
+sdc                   2G             VBf24c60cb-9ef9e194 
+`-sdc1                2G LVM2_member                     
+  `-gr01-lv_linear    4G ext4                            /mnt/vol1
+sdd                   2G             VB4935626a-9e244a0f 
+`-sdd1                2G LVM2_member                     
+  `-gr01-lv_linear    4G ext4                            /mnt/vol1
+sde                   2G             VBd1e63254-92d88dce 
+`-sde1                2G LVM2_member                     
+  `-gr02-lv_stripe    4G ext4                            /mnt/vol2
+sdf                   2G             VB38b2f326-17da52eb 
+`-sdf1                2G LVM2_member                     
+  `-gr02-lv_stripe    4G ext4                            /mnt/vol2
+sdg                   2G             VBaadc157e-e0314d8c 
+`-sdg1                2G LVM2_member                     
+sdh                   2G             VBbc8d20cc-def8f80c 
+sdi                   2G             VB844fe60c-ae9df648 
+`-sdi1                2G LVM2_member                     
+  `-gr01-lv_linear    4G ext4                            /mnt/vol1
+sr0                1024M             VB0-01f003f6        
+vol3 is not mounted
+Dec 17 08:55:33 itmo45 lvm[334]:   WARNING: VG gr03 is missing PV huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY (last written to /dev/sdh1).
+Dec 17 08:55:35 itmo45 lvm[482]: PV /dev/sdg1 online, VG gr03 incomplete (need 1).
+Dec 17 08:55:44 itmo45 sudo[1347]:      ymi : PWD=/home/ymi ; USER=root ; COMMAND=/usr/bin/bash -c 'export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin; set -eo pipefail#012uptime#012lsblk -o NAME,SIZE,FSTYPE,SERIAL,MOUNTPOINT#012findmnt /mnt/vol3 || echo \'vol3 is not mounted\'#012journalctl -b --no-pager | grep -Ei \'gr03|lv_mirror|vol3|missing PV\' || true#012dmesg | grep -Ei \'gr03|raid1|device-mapper|sdh\' || true#012pvs#012vgs#012lvs -a -o+devices#012wipefs -n /dev/sdh#012ls -l /dev/disk/by-path/*ata-8'
+[    6.157430] sd 9:0:0:0: [sdh] 4194304 512-byte logical blocks: (2.15 GB/2.00 GiB)
+[    6.157447] sd 9:0:0:0: [sdh] Write Protect is off
+[    6.157450] sd 9:0:0:0: [sdh] Mode Sense: 00 3a 00 00
+[    6.157470] sd 9:0:0:0: [sdh] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    6.157495] sd 9:0:0:0: [sdh] Preferred minimum I/O size 512 bytes
+[    6.207069] sd 9:0:0:0: [sdh] Attached SCSI disk
+[    6.724142] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    6.724197] device-mapper: uevent: version 1.0.3
+[    6.724839] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    8.601029] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+  WARNING: Couldn't find device with uuid huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY.
+  WARNING: VG gr03 is missing PV huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY (last written to /dev/sdh1).
+  PV         VG   Fmt  Attr PSize  PFree   
+  /dev/sdc1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sdd1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sde1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdf1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdg1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdi1  gr01 lvm2 a--  <2.00g   <1.99g
+  [unknown]  gr03 lvm2 a-m  <2.00g 1016.00m
+  WARNING: Couldn't find device with uuid huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY.
+  WARNING: VG gr03 is missing PV huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY (last written to /dev/sdh1).
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+  gr02   2   1   0 wz--n-  3.99g     0 
+  gr03   2   1   0 wz-pn-  3.99g  1.98g
+  WARNING: Couldn't find device with uuid huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY.
+  WARNING: VG gr03 is missing PV huDpMT-xikW-IBbJ-2Idb-W4j4-PWyE-pK8UpY (last written to /dev/sdh1).
+  LV                   VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Devices                                    
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdc1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdd1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdi1(0)                               
+  lv_stripe            gr02 -wi-ao---- 3.99g                                                     /dev/sde1(0),/dev/sdf1(0)                  
+  lv_mirror            gr03 rwi---r-p- 1.00g                                                     lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0] gr03 Iwi---r--- 1.00g                                                     /dev/sdg1(1)                               
+  [lv_mirror_rimage_1] gr03 Iwi---r-p- 1.00g                                                     [unknown](1)                               
+  [lv_mirror_rmeta_0]  gr03 ewi---r--- 4.00m                                                     /dev/sdg1(0)                               
+  [lv_mirror_rmeta_1]  gr03 ewi---r-p- 4.00m                                                     [unknown](0)                               
+lrwxrwxrwx 1 root root 9 Dec 17 08:55 /dev/disk/by-path/pci-0000:00:0d.0-ata-8 -> ../../sdh

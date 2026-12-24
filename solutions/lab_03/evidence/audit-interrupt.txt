@@ -1,0 +1,3 @@
+SIGINT exit: 130
+Remaining temporary directories: 0
+[exit 0]

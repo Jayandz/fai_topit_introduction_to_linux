@@ -1,0 +1,13 @@
+# wc -l /mnt/{snap,vol1}/live.txt
+diff /mnt/snap/live.txt /mnt/vol1/live.txt || test $? = 1
+lvs -o name,origin,lv_size,data_percent gr01
+
+  3 /mnt/snap/live.txt
+  5 /mnt/vol1/live.txt
+  8 total
+3a4,5
+> Thu Dec 17 08:56:52 MSK 2026
+> Thu Dec 17 08:56:55 MSK 2026
+  LV        Origin    LSize Data% 
+  lv_linear           4.00g       
+  snap1     lv_linear 1.00g 0.01  

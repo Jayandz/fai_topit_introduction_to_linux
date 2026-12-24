@@ -1,0 +1,17 @@
+# show_reserve() {
+    tune2fs -l /dev/sdb1 | awk '/^Block count:/ {n=$3;print} /^Reserved block count:/ {print;printf "Reserve = %.4f%%\n",100*$4/n} /^Block size:/ {print}'
+}
+show_reserve
+tune2fs -m 1 /dev/sdb1
+show_reserve
+
+Block count:              262144
+Reserved block count:     13107
+Reserve = 4.9999%
+Block size:               4096
+tune2fs 1.47.2 (1-Jan-2025)
+Setting reserved blocks percentage to 1% (2621 blocks)
+Block count:              262144
+Reserved block count:     2621
+Reserve = 0.9998%
+Block size:               4096

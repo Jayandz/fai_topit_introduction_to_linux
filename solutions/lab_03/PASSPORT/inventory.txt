@@ -1,0 +1,177 @@
+Паспорт v3; сбор выполнен с правами root.
+Инициатор: root
+=== Дата ===
+Thu Dec  3 12:26:46 MSK 2026
+=== Хост ===
+kill
+=== Пользователь ===
+root
+=== Сеансы ===
+mla-1    sshd         Dec  3 12:26 (10.0.2.2)
+ymi      sshd         Dec  3 12:26 (10.0.2.2)
+root     sshd pts/0   Dec  3 08:48 (10.0.2.2)
+ymi      seat0        Dec  2 17:55
+ymi      tty1         Dec  2 17:55
+mla-1    sshd pts/1   Dec  3 08:50 (10.0.2.2)
+=== Текущий каталог ===
+/home/ymi/lab3-dec03/audit.Eh3XhMcK
+=== Файлы ===
+total 12
+drwx------ 3 ymi  ymi  4096 Dec  3 12:26 .
+drwxr-xr-x 4 ymi  ymi  4096 Dec  3 12:26 ..
+drwxr-xr-x 4 root root 4096 Dec  3 12:26 PASSPORT
+=== Ядро и архитектура ===
+Linux 6.12.111+deb13-amd64 x86_64
+Разрядность: 64
+=== Операционная система ===
+Debian GNU/Linux 13 (trixie)
+=== Модель процессора ===
+AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+=== Частота процессора ===
+4292.012 MHz (текущее значение, доступное гостевой ОС)
+=== Количество логических ядер ===
+1
+=== Кэши всех доступных уровней ===
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      32K   16 Data            1   32        1             64
+L1i       32K      32K   16 Instruction     1   32        1             64
+L2         1M       1M    8 Unified         2 2048        1             64
+L3        16M      16M 1024 Unified         3  256        1             64
+=== Объём физической памяти ===
+MemTotal:        2021292 kB
+=== Материнская плата ===
+Manufacturer: Oracle Corporation
+Product Name: VirtualBox
+Version: 1.2
+=== Версия и дата BIOS ===
+Vendor: innotek GmbH
+Version: VirtualBox
+Release Date: 12/01/2006
+=== Все устройства PCI ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+=== Сводка lshw ===
+H/W path            Device      Class       Description
+=======================================================
+                                system      VirtualBox
+/0                              bus         VirtualBox
+/0/0                            memory      128KiB BIOS
+/0/1                            memory      2GiB System memory
+/0/2                            processor   AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+/0/100                          bridge      440FX - 82441FX PMC [Natoma]
+/0/100/1                        bridge      82371SB PIIX3 ISA [Natoma/Triton II]
+/0/100/1/0                      input       PnP device PNP0303
+/0/100/1/1                      input       PnP device PNP0f03
+/0/100/1.1          scsi0       storage     82371AB/EB/MB PIIX4 IDE
+/0/100/1.1/0.0.0    /dev/cdrom  disk        CD-ROM
+/0/100/2            /dev/fb0    display     SVGA II Adapter
+/0/100/3            enp0s3      network     82540EM Gigabit Ethernet Controller
+/0/100/4            input8      input       VirtualBox mouse integration
+/0/100/5                        multimedia  82801AA AC'97 Audio Controller
+/0/100/6                        bus         KeyLargo/Intrepid USB
+/0/100/6/1          usb2        bus         OHCI PCI host controller
+/0/100/6/1/1        input6      input       VirtualBox USB Tablet
+/0/100/7                        bridge      82371AB/EB/MB PIIX4 ACPI
+/0/100/b                        bus         82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+/0/100/b/1          usb1        bus         EHCI Host Controller
+/0/100/d            scsi2       storage     82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode]
+/0/100/d/0.0.0      /dev/sda    disk        21GB VBOX HARDDISK
+/0/100/d/0.0.0/1    /dev/sda1   volume      18GiB EXT4 volume
+/0/100/d/0.0.0/2    /dev/sda2   volume      1101MiB Extended partition
+/0/100/d/0.0.0/2/5  /dev/sda5   volume      1101MiB Linux swap volume
+/1                  input0      input       AT Translated Set 2 keyboard
+/2                  input2      input       Power Button
+/3                  input3      input       Sleep Button
+/4                  input4      input       Video Bus
+/5                  input5      input       ImExPS/2 Generic Explorer Mouse
+/6                  input7      input       PC Speaker
+
+=== Пользователи ===
+root UID=0; группы=root
+Последний вход: root             ssh      10.0.2.2                                   Thu Dec  3 08:48:47 +0300 2026
+Last password change					: Oct 03, 2026
+nobody UID=65534; группы=nogroup
+Последний вход: нет данных
+Last password change					: Sep 25, 2026
+ymi UID=1000; группы=ymi sudo users
+Последний вход: ymi              ssh      10.0.2.2                                   Thu Dec  3 12:26:46 +0300 2026
+Last password change					: Sep 25, 2026
+mla-1 UID=1001; группы=mla-1 sudo users
+Последний вход: mla-1            ssh      10.0.2.2                                   Thu Dec  3 12:26:46 +0300 2026
+Last password change					: Dec 02, 2026
+u1 UID=1002; группы=u1 users project
+Последний вход: u1                                                                   Thu Dec  3 12:23:45 +0300 2026
+Last password change					: Dec 03, 2026
+u2 UID=1003; группы=u2 users project
+Последний вход: нет данных
+Last password change					: Dec 03, 2026
+u3 UID=1004; группы=u3 users project
+Последний вход: u3               tty4                                                Tue Nov  3 18:03:35 +0300 2026
+Last password change					: Dec 03, 2026
+u4 UID=1005; группы=u4 users sec2read
+Последний вход: нет данных
+Last password change					: Dec 03, 2026
+u5 UID=1006; группы=u5 users sec2read
+Последний вход: нет данных
+Last password change					: Dec 03, 2026
+UID >= 1000 включает nobody (UID 65534), это служебная учётная запись.
+
+=== Параметры sshd ===
+permitrootlogin no
+Явные директивы (источник:строка; первое применимое значение):
+debug3: /etc/ssh/sshd_config:1 setting PermitRootLogin no
+debug3: /etc/ssh/sshd_config.d/00-lab3.conf:1 setting PermitRootLogin no
+port 22
+Источник: значение по умолчанию (явных директив не найдено).
+logingracetime 30
+Явные директивы (источник:строка; первое применимое значение):
+debug3: /etc/ssh/sshd_config:6 setting LoginGraceTime 30
+debug3: /etc/ssh/sshd_config.d/00-lab3.conf:3 setting LoginGraceTime 30
+maxauthtries 2
+Явные директивы (источник:строка; первое применимое значение):
+debug3: /etc/ssh/sshd_config:7 setting MaxAuthTries 2
+debug3: /etc/ssh/sshd_config.d/00-lab3.conf:2 setting MaxAuthTries 2
+passwordauthentication no
+Явные директивы (источник:строка; первое применимое значение):
+debug3: /etc/ssh/sshd_config:4 setting PasswordAuthentication no
+debug3: /etc/ssh/sshd_config.d/00-lab3.conf:6 setting PasswordAuthentication no
+pubkeyauthentication yes
+Явные директивы (источник:строка; первое применимое значение):
+debug3: /etc/ssh/sshd_config:2 setting PubkeyAuthentication yes
+debug3: /etc/ssh/sshd_config.d/00-lab3.conf:4 setting PubkeyAuthentication yes
+Значения приведены для глобального контекста sshd -T; Match для отдельного подключения требует -C.
+
+=== Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+    850       1 root      2.2 fwupd
+    806     781 ymi       1.2 wireplumber
+   1557    1531 mla-1     1.1 wireplumber
+   1724       1 root      1.1 systemd-journal
+    701       1 root      0.9 NetworkManager
+
+=== Подозрительные учётные записи ===
+Не обнаружены.
+
+=== Файлы с suid в /usr/bin и /usr/sbin ===
+4754 root:dip /usr/sbin/pppd
+4755 root:root /usr/bin/chfn
+4755 root:root /usr/bin/chsh
+4755 root:root /usr/bin/fusermount3
+4755 root:root /usr/bin/gpasswd
+4755 root:root /usr/bin/mount
+4755 root:root /usr/bin/newgrp
+4755 root:root /usr/bin/ntfs-3g
+4755 root:root /usr/bin/passwd
+4755 root:root /usr/bin/pkexec
+4755 root:root /usr/bin/su
+4755 root:root /usr/bin/sudo
+4755 root:root /usr/bin/umount

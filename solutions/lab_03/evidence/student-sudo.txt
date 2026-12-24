@@ -1,0 +1,8 @@
+$ sudo -l -U mla-1; id mla-1
+Matching Defaults entries for mla-1 on kill:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin, use_pty
+
+User mla-1 may run the following commands on kill:
+    (ALL : ALL) ALL
+uid=1001(mla-1) gid=1001(mla-1) groups=1001(mla-1),27(sudo),100(users)
+[exit 0]

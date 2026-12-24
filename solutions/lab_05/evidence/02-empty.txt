@@ -1,0 +1,8 @@
+# docker ps -a
+if IFS= read -rp "I AM SURE > " answer && [ "$answer" = "I AM SURE" ]; then docker ps -aq | xargs -r docker rm -f; else echo CANCELED; fi
+echo "exit=$?"
+docker ps -a
+Input: <I AM SURE>
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+exit=0
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

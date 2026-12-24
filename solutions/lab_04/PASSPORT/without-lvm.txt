@@ -1,0 +1,199 @@
+Паспорт v4; сбор выполнен с правами root.
+Инициатор: ymi
+=== Дата ===
+Thu Dec 17 08:51:07 MSK 2026
+=== Хост ===
+itmo45
+=== Пользователь ===
+root
+=== Сеансы ===
+ymi      sshd         Dec 17 08:51 (10.0.2.2)
+ymi      seat0        Dec 17 08:48
+ymi      tty5         Dec 17 08:48
+Debian-gdm seat0        Dec 17 08:48
+Debian-gdm tty1         Dec 17 08:48
+=== Текущий каталог ===
+/opt/lab_04
+=== Файлы ===
+total 24
+drwxr-xr-x 3 root root  4096 Dec 17 08:51 .
+drwxr-xr-x 4 root root  4096 Dec 17 08:51 ..
+drwxr-xr-x 4 root root  4096 Dec 17 08:51 PASSPORT
+-rwxr-xr-x 1 root root 11776 Dec 17 08:51 script_passport_v4.sh
+=== Ядро и архитектура ===
+Linux 6.12.111+deb13-amd64 x86_64
+Разрядность: 64
+=== Операционная система ===
+Debian GNU/Linux 13 (trixie)
+=== Модель процессора ===
+AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+=== Частота процессора ===
+4292.016 MHz (текущее значение, доступное гостевой ОС)
+=== Количество логических ядер ===
+2
+=== Кэши всех доступных уровней ===
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL SETS PHY-LINE COHERENCY-SIZE
+L1d       32K      64K   16 Data            1   32        1             64
+L1i       32K      64K   16 Instruction     1   32        1             64
+L2         1M       2M    8 Unified         2 2048        1             64
+L3        16M      32M 1024 Unified         3  256        1             64
+=== Объём физической памяти ===
+MemTotal:        3050140 kB
+=== Материнская плата ===
+Manufacturer: Oracle Corporation
+Product Name: VirtualBox
+Version: 1.2
+=== Версия и дата BIOS ===
+Vendor: innotek GmbH
+Version: VirtualBox
+Release Date: 12/01/2006
+=== Все устройства PCI ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+=== Сводка lshw ===
+H/W path          Device      Class       Description
+=====================================================
+                              system      VirtualBox
+/0                            bus         VirtualBox
+/0/0                          memory      128KiB BIOS
+/0/1                          memory      3GiB System memory
+/0/2                          processor   AMD Ryzen 5 7640HS w/ Radeon 760M Graphics
+/0/100                        bridge      440FX - 82441FX PMC [Natoma]
+/0/100/1                      bridge      82371SB PIIX3 ISA [Natoma/Triton II]
+/0/100/1/0                    input       PnP device PNP0303
+/0/100/1/1                    input       PnP device PNP0f03
+/0/100/1.1        scsi0       storage     82371AB/EB/MB PIIX4 IDE
+/0/100/1.1/0.0.0  /dev/cdrom  disk        CD-ROM
+/0/100/2          /dev/fb0    display     SVGA II Adapter
+/0/100/3          enp0s3      network     82540EM Gigabit Ethernet Controller
+/0/100/4          input7      input       VirtualBox mouse integration
+/0/100/5          card0       multimedia  82801AA AC'97 Audio Controller
+/0/100/6                      bus         KeyLargo/Intrepid USB
+/0/100/6/1        usb2        bus         OHCI PCI host controller
+/0/100/6/1/1      input6      input       VirtualBox USB Tablet
+/0/100/7                      bridge      82371AB/EB/MB PIIX4 ACPI
+/0/100/b                      bus         82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+/0/100/b/1        usb1        bus         EHCI Host Controller
+/0/100/d          scsi2       storage     82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode]
+/0/100/d/0        /dev/sda    disk        21GB VBOX HARDDISK
+/0/100/d/0/1      /dev/sda1   volume      18GiB EXT4 volume
+/0/100/d/0/2      /dev/sda2   volume      1101MiB Extended partition
+/0/100/d/0/2/5    /dev/sda5   volume      1101MiB Linux swap volume
+/0/100/d/1        /dev/sdb    disk        2147MB VBOX HARDDISK
+/0/100/d/1/1      /dev/sdb1   volume      2046MiB EXT4 volume
+/1                input0      input       AT Translated Set 2 keyboard
+/2                input2      input       Power Button
+/3                input3      input       Sleep Button
+/4                input4      input       ImExPS/2 Generic Explorer Mouse
+/5                input5      input       Video Bus
+/6                input8      input       PC Speaker
+
+=== Пользователи ===
+root UID=0; группы=root
+Последний вход: 
+Last logs:
+08:51 sshd-session[2467]: pam_unix(sshd:session): session opened for user ymi(uid=1000) by ymi(uid=0)
+08:51 systemd-logind[715]: New session 9 of user ymi.
+08:51 systemd[1]: Started session-9.scope - Session 9 of User ymi.
+Last password change					: Oct 03, 2026
+nobody UID=65534; группы=nogroup
+Последний вход: 
+Last logs:
+Last password change					: Sep 25, 2026
+ymi UID=1000; группы=ymi sudo users
+Последний вход: Last login:                         Oct03/14:32                         
+
+Last logs:
+08:51 sudo[2509]: pam_unix(sudo:session): session closed for user root
+08:51 sudo[2516]:      ymi : PWD=/home/ymi ; USER=root ; COMMAND=/usr/bin/bash -c 'export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin; set -eo pipefail#012cd /opt/lab_04#012if ! command -v pvs; then echo \'pvs unavailable\'; fi#012./script_passport_v4.sh PASSPORT/without-lvm.txt#012grep -A2 \'^=== LVM\' PASSPORT/without-lvm.txt#012cat PASSPORT/log/report.log#012find PASSPORT/tmp -mindepth 1 | wc -l'
+08:51 sudo[2516]: pam_unix(sudo:session): session opened for user root(uid=0) by ymi(uid=1000)
+Last password change					: Sep 25, 2026
+UID >= 1000 включает nobody (UID 65534), это служебная учётная запись.
+
+=== Параметры sshd ===
+permitrootlogin without-password
+Источник: значение по умолчанию (явных директив не найдено).
+port 22
+Источник: значение по умолчанию (явных директив не найдено).
+logingracetime 120
+Источник: значение по умолчанию (явных директив не найдено).
+maxauthtries 6
+Источник: значение по умолчанию (явных директив не найдено).
+passwordauthentication yes
+Источник: значение по умолчанию (явных директив не найдено).
+pubkeyauthentication yes
+Источник: значение по умолчанию (явных директив не найдено).
+Значения приведены для глобального контекста sshd -T; Match для отдельного подключения требует -C.
+
+=== Топ-5 процессов по памяти ===
+    PID    PPID USER     %MEM COMMAND
+    917     889 Debian-+  8.1 gnome-shell
+   1180     917 Debian-+  4.1 mutter-x11-fram
+   1215       1 Debian-+  2.1 ibus-x11
+    957     917 Debian-+  2.1 Xwayland
+   1888       1 root      1.6 fwupd
+
+=== Подозрительные учётные записи ===
+Не обнаружены.
+
+=== Файлы с suid в /usr/bin и /usr/sbin ===
+4754 root:dip /usr/sbin/pppd
+4755 root:root /usr/bin/chfn
+4755 root:root /usr/bin/chsh
+4755 root:root /usr/bin/fusermount3
+4755 root:root /usr/bin/gpasswd
+4755 root:root /usr/bin/mount
+4755 root:root /usr/bin/newgrp
+4755 root:root /usr/bin/ntfs-3g
+4755 root:root /usr/bin/passwd
+4755 root:root /usr/bin/pkexec
+4755 root:root /usr/bin/su
+4755 root:root /usr/bin/sudo
+4755 root:root /usr/bin/umount
+
+=== Диски ===
+Устройство | Байт | Байт в секторе | Секторов | Модель
+/dev/sda | 21474836480 | 512 | 41943040 | VBOX HARDDISK
+/dev/sdb | 2147483648 | 512 | 4194304 | VBOX HARDDISK
+
+=== Разделы ===
+NAME="/dev/sda" TYPE="disk" PKNAME="—" SIZE="20G" PTTYPE="dos" PARTUUID="—"
+NAME="/dev/sda1" TYPE="part" PKNAME="/dev/sda" SIZE="18.9G" PTTYPE="dos" PARTUUID="a2c8d76b-01"
+NAME="/dev/sda2" TYPE="part" PKNAME="/dev/sda" SIZE="1K" PTTYPE="dos" PARTUUID="a2c8d76b-02"
+NAME="/dev/sda5" TYPE="part" PKNAME="/dev/sda" SIZE="1.1G" PTTYPE="dos" PARTUUID="a2c8d76b-05"
+NAME="/dev/sdb" TYPE="disk" PKNAME="—" SIZE="2G" PTTYPE="gpt" PARTUUID="—"
+NAME="/dev/sdb1" TYPE="part" PKNAME="/dev/sdb" SIZE="2G" PTTYPE="gpt" PARTUUID="781aa0fc-4175-4e4e-b1ae-4054cf73a1a9"
+
+=== Файловые системы ===
+NAME="/dev/sda" FSTYPE="—" UUID="—" LABEL="—" SIZE="20G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sda1" FSTYPE="ext4" UUID="6dc95f3d-91c7-48df-aff6-50ad63305a31" LABEL="—" SIZE="18.9G" FSSIZE="18.5G" FSUSED="5.5G" FSUSE%="30%"
+NAME="/dev/sda2" FSTYPE="—" UUID="—" LABEL="—" SIZE="1K" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sda5" FSTYPE="swap" UUID="42e15882-22b6-4b72-a5a6-ef8ecc6218b9" LABEL="—" SIZE="1.1G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdb" FSTYPE="—" UUID="—" LABEL="—" SIZE="2G" FSSIZE="—" FSUSED="—" FSUSE%="—"
+NAME="/dev/sdb1" FSTYPE="ext4" UUID="c8ca40c0-ad1e-4d0f-bcf6-008903c0bf10" LABEL="—" SIZE="2G" FSSIZE="1.9G" FSUSED="284K" FSUSE%="0%"
+NAME="/dev/sr0" FSTYPE="—" UUID="—" LABEL="—" SIZE="1024M" FSSIZE="—" FSUSED="—" FSUSE%="—"
+
+=== Занятое место (df) ===
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda1      ext4   19G  5.5G   13G  32% /
+/dev/sdb1      ext4  2.0G  284K  1.9G   1% /mnt/disk1
+
+=== Точки монтирования ===
+/dev/sda1 / ext4 rw,relatime,errors=remount-ro
+/dev/sdb1 /mnt/disk1 ext4 rw,relatime
+
+=== Сверка с fstab ===
+UUID=6dc95f3d-91c7-48df-aff6-50ad63305a31 -> / (ext4, errors=remount-ro) | смонтировано
+/dev/sr0 -> /media/cdrom0 (udf,iso9660, user,noauto) | не смонтировано по записи fstab
+
+=== LVM ===
+LVM не используется

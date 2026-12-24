@@ -1,0 +1,6 @@
+snd_seq
+snd_seq_device
+snd_intel8x0
+snd_timer
+snd_ac97_codec
+snd_pcm

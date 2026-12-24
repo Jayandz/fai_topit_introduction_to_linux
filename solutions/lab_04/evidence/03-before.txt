@@ -1,0 +1,21 @@
+# df -hT /mnt/disk1
+umount /mnt/disk1
+fdisk -l /dev/sdb
+tune2fs -l /dev/sdb1 | grep -E '^Block (size|count)'
+cat /sys/class/block/sdb1/start
+
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdb1      ext4  974M  284K  947M   1% /mnt/disk1
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 2AE4A0C6-0359-4181-8E3C-1884D5C93909
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 2099199 2097152   1G Linux filesystem
+Block count:              262144
+Block size:               4096
+2048

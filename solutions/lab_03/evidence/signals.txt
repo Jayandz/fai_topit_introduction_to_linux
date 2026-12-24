@@ -1,0 +1,20 @@
+$ p=$(pgrep -P 2223 -x sleep); test -n "$p" || exit 1; ps -o pid,ppid,stat,args -p "$p"; kill -TERM "$p"; sleep 0.2; ps -o pid,ppid,stat,args -p "$p" || true
+    PID    PPID STAT COMMAND
+   2253    2223 S+   sleep 600
+    PID    PPID STAT COMMAND
+[exit 0]
+
+$ p=$(pgrep -P 2223 -x sleep); test -n "$p" || exit 1; ps -o pid,ppid,stat,args -p "$p"; kill -KILL "$p"; sleep 0.2; ps -o pid,ppid,stat,args -p "$p" || true
+    PID    PPID STAT COMMAND
+   2259    2223 S+   sleep 600
+    PID    PPID STAT COMMAND
+[exit 0]
+
+$ p=$(pgrep -P 2223 -x sleep); test -n "$p" || exit 1; ps -o pid,ppid,stat,args -p "$p"; kill -STOP "$p"; sleep 0.2; ps -o pid,ppid,stat,args -p "$p" || true; kill -CONT "$p"; sleep 0.2; ps -o pid,ppid,stat,args -p "$p"; kill -TERM "$p"
+    PID    PPID STAT COMMAND
+   2265    2223 S+   sleep 600
+    PID    PPID STAT COMMAND
+   2265    2223 T    sleep 600
+    PID    PPID STAT COMMAND
+   2265    2223 S    sleep 600
+[exit 0]

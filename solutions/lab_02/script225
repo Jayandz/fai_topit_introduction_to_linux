@@ -1,0 +1,20 @@
+#!/bin/bash
+missing=0
+for program in nano vi links; do
+    if ! which "$program" >/dev/null 2>&1; then
+        echo "Не установлена программа: $program" >&2
+        missing=1
+    fi
+done
+[ "$missing" -eq 1 ] && exit 1
+while true; do
+    printf '1. nano\n2. vi\n3. links\n4. Выход\n'
+    IFS= read -r choice || break
+    case "$choice" in
+        1) nano ;;
+        2) vi ;;
+        3) links ;;
+        4) break ;;
+        *) echo 'Введите номер от 1 до 4' ;;
+    esac
+done

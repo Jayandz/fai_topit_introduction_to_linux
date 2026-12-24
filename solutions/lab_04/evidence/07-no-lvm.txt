@@ -1,0 +1,13 @@
+# cd /opt/lab_04
+if ! command -v pvs; then echo 'pvs unavailable'; fi
+./script_passport_v4.sh PASSPORT/without-lvm.txt
+grep -A2 '^=== LVM' PASSPORT/without-lvm.txt
+cat PASSPORT/log/report.log
+find PASSPORT/tmp -mindepth 1 | wc -l
+
+pvs unavailable
+Отчёт: PASSPORT/without-lvm.txt
+=== LVM ===
+LVM не используется
+Скрипт был запущен: 2026-12-17 08:51:09; формат=v4; пользователь=ymi; отчёт=PASSPORT/without-lvm.txt
+0

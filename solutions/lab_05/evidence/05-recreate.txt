@@ -1,0 +1,32 @@
+# cd /wp
+umask 077
+db_before=$(docker inspect -f '{{.Id}}' wp_db)
+web_before=$(docker inspect -f '{{.Id}}' wp_web)
+docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' wp_db |
+    grep -E '^MYSQL_(ROOT_PASSWORD|DATABASE|USER|PASSWORD)=' > db.env
+docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' wp_web |
+    grep -E '^WORDPRESS_DB_(HOST|NAME|USER|PASSWORD)=' > wp.env
+test "$(wc -l < db.env)" -eq 4
+test "$(wc -l < wp.env)" -eq 4
+chmod 600 db.env wp.env
+ls -l db.env wp.env
+docker rm wp_web wp_db
+db_after=$(docker run -d --name wp_db --network wp_net \
+    -v /wp/db_data:/var/lib/mysql --env-file db.env \
+    --memory=512m --cpus=0.5 --restart unless-stopped mysql:8.0)
+web_after=$(docker run -d --name wp_web --network wp_net -p 8080:80 \
+    -v /wp/wp_data:/var/www/html/wp-content --env-file wp.env \
+    --memory=512m --cpus=0.5 --restart unless-stopped wordpress:6.8-php8.3-apache)
+test "$db_before" != "$db_after"
+test "$web_before" != "$web_after"
+printf 'wp_db  %s -> %s\nwp_web %s -> %s\n' "$db_before" "$db_after" "$web_before" "$web_after"
+docker inspect -f '{{.Name}} memory={{.HostConfig.Memory}} nano_cpus={{.HostConfig.NanoCpus}} restart={{.HostConfig.RestartPolicy.Name}} oom={{.State.OOMKilled}}' wp_db wp_web
+
+-rw------- 1 root root 157 Dec 24 00:07 db.env
+-rw------- 1 root root 137 Dec 24 00:07 wp.env
+wp_web
+wp_db
+wp_db  c2c142d752275fcc787349a857eebcc2c1b76a48e618fa4f2222985def69a021 -> 5c133a6acc5f1788dcc7ca0acc714589de38a407e4006752084690f2b9e3aa4a
+wp_web d3b7464e7eb43478fa661f816f6fe73cc0d5a7018836c7d6d266f2e82e57b7d1 -> 80b1e29c767a3252e2196c3cc0fb36c02475dd32a643bf8131842050f065e2ff
+/wp_db memory=536870912 nano_cpus=500000000 restart=unless-stopped oom=false
+/wp_web memory=536870912 nano_cpus=500000000 restart=unless-stopped oom=false

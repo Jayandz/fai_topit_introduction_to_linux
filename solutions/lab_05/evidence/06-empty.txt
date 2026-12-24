@@ -1,0 +1,14 @@
+# cd /opt/lab_05
+docker stop -t 90 wp_web wp_db
+systemctl is-active docker
+test -z "$(docker ps -q)"
+./script_passport_v5.sh PASSPORT/without-containers.txt
+echo "exit=$?"
+grep '^Запущенных контейнеров нет$' PASSPORT/without-containers.txt
+
+wp_web
+wp_db
+active
+Отчёт: PASSPORT/without-containers.txt
+exit=0
+Запущенных контейнеров нет

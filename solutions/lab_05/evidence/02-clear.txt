@@ -1,0 +1,26 @@
+# hostname
+docker ps -a
+docker rm -f $(docker ps -aq)
+docker ps -a
+docker run -d --name test1 nginx
+docker run -d --name test2 nginx
+docker ps -a
+
+itmo45
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                      PORTS     NAMES
+592429b25317   ubuntu        "bash"                   11 seconds ago   Exited (0) 8 seconds ago              u1
+fca529771ee3   nginx         "/docker-entrypoint.…"   11 seconds ago   Up 11 seconds               80/tcp    web3
+c592fecace77   nginx         "/docker-entrypoint.…"   13 seconds ago   Up 12 seconds               80/tcp    web2
+44e1861a03f9   nginx         "/docker-entrypoint.…"   15 seconds ago   Exited (0) 13 seconds ago             web1
+0e3a49a37f9e   hello-world   "/hello"                 3 minutes ago    Exited (0) 3 minutes ago              condescending_lalande
+592429b25317
+fca529771ee3
+c592fecace77
+44e1861a03f9
+0e3a49a37f9e
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+b3f85b7a1e76ebb76f15445d8e9217e39aab2a78b3f456ee42da936b2663d33a
+9021dcebbd30ed0fb4bbc71a7bf151bab3e166624abe37d091443f78d2f1aa2c
+CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS                  PORTS     NAMES
+9021dcebbd30   nginx     "/docker-entrypoint.…"   1 second ago    Up Less than a second   80/tcp    test2
+b3f85b7a1e76   nginx     "/docker-entrypoint.…"   2 seconds ago   Up 1 second             80/tcp    test1

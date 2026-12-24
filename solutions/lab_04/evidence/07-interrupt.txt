@@ -1,0 +1,15 @@
+# cd /opt/lab_04; mkdir -p test-interrupt
+./script_passport_v4.sh test-interrupt/not-finished.txt
+echo "exit=$?"
+find test-interrupt/tmp -mindepth 1 | wc -l
+test ! -e test-interrupt/not-finished.txt && echo 'No partial report'
+# Ctrl+C while running: /opt/lab_04/test-interrupt/tmp/run.myqc2keQ
+
+exit=130
+0
+No partial report
+
+Shell exit=0
+# Check from a second session
+0
+No partial report

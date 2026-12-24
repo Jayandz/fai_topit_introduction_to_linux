@@ -1,0 +1,11 @@
+# cd /opt/lab_04
+id nobody
+rc=0
+runuser -u nobody -- ./script_passport_v4.sh /tmp/inventory-denied-45.txt || rc=$?
+echo "exit=$rc"
+test "$rc" = 1 && test ! -e /tmp/inventory-denied-45.txt && echo 'No output created'
+
+uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
+Ошибка: Нужны права root или членство в sudo с рабочим sudo.
+exit=1
+No output created

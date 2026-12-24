@@ -1,0 +1,9 @@
+blacklist snd
+blacklist snd_seq_dummy
+blacklist snd_hrtimer
+blacklist snd_seq
+blacklist snd_seq_device
+blacklist snd_intel8x0
+blacklist snd_ac97_codec
+blacklist snd_pcm
+blacklist snd_timer

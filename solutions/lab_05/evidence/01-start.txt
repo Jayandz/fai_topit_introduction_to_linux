@@ -1,0 +1,18 @@
+# id; hostname; cat /etc/debian_version; uname -a; free -h; df -h /; who; ss -ltn | grep ':22 '; command -v docker || echo 'No Docker CLI'
+
+uid=0(root) gid=0(root) groups=0(root)
+itmo45
+13.7
+Linux itmo45 6.12.111+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.111-1 (2026-09-28) x86_64 GNU/Linux
+               total        used        free      shared  buff/cache   available
+Mem:           2.9Gi       394Mi       2.4Gi       1.3Mi       236Mi       2.5Gi
+Swap:          1.1Gi          0B       1.1Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        19G  5.5G   13G  32% /
+ymi      sshd         Dec 17 08:58 (10.0.2.2)
+Debian-gdm seat0        Dec 17 08:58
+Debian-gdm tty1         Dec 17 08:58
+ymi      sshd         Dec 17 08:58 (10.0.2.2)
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      128             [::]:22           [::]:*   
+No Docker CLI

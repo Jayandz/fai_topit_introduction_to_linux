@@ -1,0 +1,10 @@
+bc	1.07.1-4
+dmidecode	3.6-2
+kmod	34.2-2
+links	2.29-2+b3
+lshw	02.19.git.2021.06.19.996aaad9c7-2.1
+lsof	4.99.4+dfsg-2
+nano	8.4-1+deb13u1
+pciutils	1:3.13.0-2
+usbutils	1:018-2
+vim-tiny	2:9.1.1230-2+deb13u1

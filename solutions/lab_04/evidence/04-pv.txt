@@ -1,0 +1,185 @@
+# for disk in /dev/sd{c..i}; do
+    printf 'g\nn\n1\n\n\nt\nlvm\nw\n' | fdisk "$disk"
+done
+udevadm settle
+lsblk -o NAME,SIZE,PARTTYPENAME
+pvcreate /dev/sd{c..i}1
+pvs
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0xf99413f1.
+
+Command (m for help): Created a new GPT disklabel (GUID: 00C934F3-C33A-405C-BC75-05013609042B).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x6c0ec2ff.
+
+Command (m for help): Created a new GPT disklabel (GUID: 5E254202-592C-442A-824E-070454E0453D).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x21157d1b.
+
+Command (m for help): Created a new GPT disklabel (GUID: 09F61982-13A5-49EF-9AF7-53E1C5E14884).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x68071e28.
+
+Command (m for help): Created a new GPT disklabel (GUID: A63DE9E2-0879-4590-8B05-B8B64FE8E42B).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0xbac72056.
+
+Command (m for help): Created a new GPT disklabel (GUID: B4120A3C-D743-42EA-9F3F-AB73E4AFE5AB).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x3974551a.
+
+Command (m for help): Created a new GPT disklabel (GUID: EAB5AC39-1D7E-4A1F-93AC-E46ED397657B).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+
+Welcome to fdisk (util-linux 2.41.5).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Device does not contain a recognized partition table.
+Created a new DOS (MBR) disklabel with disk identifier 0x1c35bc04.
+
+Command (m for help): Created a new GPT disklabel (GUID: D5174DBB-C885-498A-9E62-637F9C951567).
+
+Command (m for help): Partition number (1-128, default 1): First sector (2048-4194270, default 2048): Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-4194270, default 4192255): 
+Created a new partition 1 of type 'Linux filesystem' and of size 2 GiB.
+
+Command (m for help): Selected partition 1
+Partition type or alias (type L to list all): Changed type of partition 'Linux filesystem' to 'Linux LVM'.
+
+Command (m for help): The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+
+NAME    SIZE PARTTYPENAME
+sda      20G 
+|-sda1 18.9G Linux
+|-sda2    1K W95 Ext'd (LBA)
+`-sda5  1.1G Linux swap / Solaris
+sdb       2G 
+`-sdb1    2G Linux filesystem
+sdc       2G 
+`-sdc1    2G Linux LVM
+sdd       2G 
+`-sdd1    2G Linux LVM
+sde       2G 
+`-sde1    2G Linux LVM
+sdf       2G 
+`-sdf1    2G Linux LVM
+sdg       2G 
+`-sdg1    2G Linux LVM
+sdh       2G 
+`-sdh1    2G Linux LVM
+sdi       2G 
+`-sdi1    2G Linux LVM
+sr0    1024M 
+  Physical volume "/dev/sdc1" successfully created.
+  Physical volume "/dev/sdd1" successfully created.
+  Physical volume "/dev/sde1" successfully created.
+  Physical volume "/dev/sdf1" successfully created.
+  Physical volume "/dev/sdg1" successfully created.
+  Physical volume "/dev/sdh1" successfully created.
+  Physical volume "/dev/sdi1" successfully created.
+  PV         VG Fmt  Attr PSize  PFree 
+  /dev/sdc1     lvm2 ---  <2.00g <2.00g
+  /dev/sdd1     lvm2 ---  <2.00g <2.00g
+  /dev/sde1     lvm2 ---  <2.00g <2.00g
+  /dev/sdf1     lvm2 ---  <2.00g <2.00g
+  /dev/sdg1     lvm2 ---  <2.00g <2.00g
+  /dev/sdh1     lvm2 ---  <2.00g <2.00g
+  /dev/sdi1     lvm2 ---  <2.00g <2.00g

@@ -1,0 +1,4 @@
+# cd /opt/lab_05; bash -n script_passport_v5.sh; ./script_passport_v5.sh -h; sha256sum script_passport_v5.sh
+
+Использование: ./script_passport_v5.sh [файл_отчёта] | -h
+329c61fde71e49b40da1a23ed34aa3167f8657398f19502f5e479724cfdba50b  script_passport_v5.sh

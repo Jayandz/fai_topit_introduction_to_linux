@@ -1,0 +1,27 @@
+# docker volume create my_data
+docker run -d --name d2 -v my_data:/data ubuntu sleep infinity
+docker exec d2 sh -c 'echo "data from first d2" > /data/test.txt'
+docker rm -f d2
+docker run -d --name d2new -v my_data:/data ubuntu sleep infinity
+docker exec d2new cat /data/test.txt
+docker volume ls
+docker volume inspect my_data
+
+my_data
+53e4416f41764214b263bc07856116586a83272c74e1ea3cb977547d8a0d8d72
+d2
+ada120d949dd9d89f8c52a7e867a3229ceabe15e549f8c1a0ef14b35fa705e0b
+data from first d2
+DRIVER    VOLUME NAME
+local     my_data
+[
+    {
+        "CreatedAt": "2026-12-17T10:05:07+03:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/my_data/_data",
+        "Name": "my_data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

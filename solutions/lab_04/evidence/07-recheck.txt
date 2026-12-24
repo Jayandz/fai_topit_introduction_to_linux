@@ -1,0 +1,23 @@
+# cd /opt/lab_04
+mountpoint -q /mnt/disk1 || mount UUID=c8ca40c0-ad1e-4d0f-bcf6-008903c0bf10 /mnt/disk1
+findmnt /mnt/vol3
+sha256sum /mnt/vol3/mirror.txt
+unshare --mount --propagation private bash -ec '
+    mount --bind /mnt/vol3 /mnt/vol3
+    findmnt /mnt/vol3
+    ./script_passport_v4.sh test-double/inventory.txt
+    grep "vol3 (ext4" test-double/inventory.txt
+    grep -q "vol3 (ext4.*| смонтировано" test-double/inventory.txt
+'
+findmnt /mnt/vol3
+
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+cd40931e0619e9b637d57da74966c71242d6d72db1b66f0ef98a877ec0a846a8  /mnt/vol3/mirror.txt
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+Отчёт: test-double/inventory.txt
+UUID=6c1394c6-fce3-4e29-926d-b8248630755b -> /mnt/vol3 (ext4, defaults,nofail) | смонтировано
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime

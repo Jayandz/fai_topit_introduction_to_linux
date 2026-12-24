@@ -1,0 +1,45 @@
+ampersand
+/home/ymi/lab3-dec03/script32 >/dev/null 2>&1 </dev/null & echo "LAB_BG=$!"; ps -o pid,ppid,stat,args -p "$!"
+[?2004l[1] 2288
+LAB_BG=2288
+    PID    PPID STAT COMMAND
+   2288    2284 S    /bin/bash /home/ymi/lab3-dec03/script32
+[?2004h]0;ymi@kill: ~ymi@kill:~$ exit
+[?2004llogout
+$ ps -p 2288 -o pid,ppid,stat,args; grep -F "PID=2288 " ~/script32.log | tail -2; sleep 2.2; grep -F "PID=2288 " ~/script32.log | tail -2
+    PID    PPID STAT COMMAND
+   2288       1 S    /bin/bash /home/ymi/lab3-dec03/script32
+2026-12-03 12:23:57 PID=2288 PPID=2284
+2026-12-03 12:23:57 PID=2288 PPID=2284
+2026-12-03 12:23:59 PID=2288 PPID=1
+[exit 0]
+
+huponexit
+shopt -s huponexit; /home/ymi/lab3-dec03/script32 >/dev/null 2>&1 </dev/null & echo "LAB_BG=$!"; ps -o pid,ppid,stat,args -p "$!"
+[?2004l[1] 2314
+LAB_BG=2314
+    PID    PPID STAT COMMAND
+   2314    2310 S    /bin/bash /home/ymi/lab3-dec03/script32
+[?2004h]0;ymi@kill: ~ymi@kill:~$ exit
+[?2004llogout
+$ ps -p 2314 -o pid,ppid,stat,args; grep -F "PID=2314 " ~/script32.log | tail -2; sleep 2.2; grep -F "PID=2314 " ~/script32.log | tail -2
+    PID    PPID STAT COMMAND
+2026-12-03 12:24:01 PID=2314 PPID=2310
+2026-12-03 12:24:01 PID=2314 PPID=2310
+[exit 0]
+
+nohup
+shopt -s huponexit; nohup /home/ymi/lab3-dec03/script32 >/dev/null 2>&1 </dev/null & echo "LAB_BG=$!"; ps -o pid,ppid,stat,args -p "$!"
+[?2004l[1] 2335
+LAB_BG=2335
+    PID    PPID STAT COMMAND
+   2335    2331 S    /bin/bash /home/ymi/lab3-dec03/script32
+[?2004h]0;ymi@kill: ~ymi@kill:~$ exit
+[?2004llogout
+$ ps -p 2335 -o pid,ppid,stat,args; grep -F "PID=2335 " ~/script32.log | tail -2; sleep 2.2; grep -F "PID=2335 " ~/script32.log | tail -2
+    PID    PPID STAT COMMAND
+   2335       1 S    /bin/bash /home/ymi/lab3-dec03/script32
+2026-12-03 12:24:06 PID=2335 PPID=2331
+2026-12-03 12:24:06 PID=2335 PPID=2331
+2026-12-03 12:24:08 PID=2335 PPID=1
+[exit 0]

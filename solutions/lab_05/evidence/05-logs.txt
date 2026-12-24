@@ -1,0 +1,40 @@
+# docker logs wp_db 2>&1 | grep -E 'ready for connections|[Tt]emporary server|init process done'
+docker logs wp_web 2>&1 | grep -E 'HEAD / HTTP|GET / HTTP' | tail -10
+docker ps
+docker exec wp_web getent hosts wp_db
+docker network inspect wp_net -f '{{range .Containers}}{{println .Name .IPv4Address}}{{end}}'
+docker inspect -f '{{.Name}} {{range .Mounts}}{{println .Source .Destination}}{{end}}' wp_db wp_web
+
+2026-12-17 07:06:23+00:00 [Note] [Entrypoint]: Starting temporary server
+2026-12-17T07:06:35.604137Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+2026-12-17T07:06:35.607536Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+2026-12-17 07:06:35+00:00 [Note] [Entrypoint]: Temporary server started.
+2026-12-17 07:06:44+00:00 [Note] [Entrypoint]: Stopping temporary server
+2026-12-17 07:07:24+00:00 [Note] [Entrypoint]: Temporary server stopped
+2026-12-17 07:07:24+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+2026-12-17T07:08:06.347075Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-17T07:08:06.347187Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-12-23T21:00:28.013647Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-23T21:00:28.014812Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+172.18.0.1 - - [17/Dec/2026:07:06:35 +0000] "HEAD / HTTP/1.1" 500 304 "-" "curl/8.14.1"
+172.18.0.1 - - [17/Dec/2026:07:07:03 +0000] "HEAD / HTTP/1.1" 500 304 "-" "curl/8.14.1"
+172.18.0.1 - - [17/Dec/2026:07:07:26 +0000] "HEAD / HTTP/1.1" 500 304 "-" "curl/8.14.1"
+172.18.0.1 - - [17/Dec/2026:07:08:06 +0000] "HEAD / HTTP/1.1" 302 349 "-" "curl/8.14.1"
+172.18.0.1 - - [17/Dec/2026:07:08:06 +0000] "GET / HTTP/1.1" 302 368 "-" "curl/8.14.1"
+172.18.0.1 - - [17/Dec/2026:07:08:06 +0000] "HEAD / HTTP/1.1" 302 349 "-" "curl/8.14.1"
+172.18.0.1 - - [17/Dec/2026:07:08:27 +0000] "HEAD / HTTP/1.1" 200 234 "-" "curl/8.14.1"
+172.18.0.1 - - [23/Dec/2026:21:00:13 +0000] "HEAD / HTTP/1.1" 500 304 "-" "curl/8.14.1"
+172.18.0.1 - - [23/Dec/2026:21:00:26 +0000] "HEAD / HTTP/1.1" 500 304 "-" "curl/8.14.1"
+172.18.0.1 - - [23/Dec/2026:21:00:29 +0000] "HEAD / HTTP/1.1" 200 234 "-" "curl/8.14.1"
+CONTAINER ID   IMAGE                         COMMAND                  CREATED      STATUS              PORTS                                     NAMES
+d3b7464e7eb4   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   6 days ago   Up About a minute   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+c2c142d75227   mysql:8.0                     "docker-entrypoint.s…"   6 days ago   Up About a minute   3306/tcp, 33060/tcp                       wp_db
+172.18.0.2      wp_db
+wp_db 172.18.0.2/16
+wp_web 172.18.0.3/16
+
+/wp_db /wp/db_data /var/lib/mysql
+
+/wp_web /var/lib/docker/volumes/cf71223402975de02fcb5cc6cba6fb867d8dc6ae5dbeb2c7a6ef30111150b97c/_data /var/www/html
+/wp/wp_data /var/www/html/wp-content
+

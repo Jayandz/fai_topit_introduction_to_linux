@@ -1,0 +1,26 @@
+# docker commit base my_ubuntu_nano
+docker images
+docker image history my_ubuntu_nano
+docker run --rm my_ubuntu_nano which nano
+docker rm -f base
+docker run --rm my_ubuntu_nano which nano
+
+sha256:01925a7cf77c1b8cecbac4fa301231884362e387f66f8399d12cc6a2d175a4f1
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest      8c1bdbe92e92       25.9kB         9.49kB        
+my_ubuntu_nano:latest   01925a7cf77c        240MB         75.7MB        
+mysql:8.0               7dcddc01f13b        1.1GB          249MB        
+nginx:latest            de707b1306d4        255MB         69.8MB        
+ubuntu:latest           a8417def3fc3        163MB         45.9MB   U    
+IMAGE          CREATED        CREATED BY                                      SIZE      COMMENT
+01925a7cf77c   1 second ago   /bin/bash                                       47.8MB    
+a8417def3fc3   3 weeks ago    umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      3 weeks ago    umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      3 weeks ago    umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      3 weeks ago    umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      3 weeks ago    umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      3 weeks ago    umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      3 weeks ago    umoci raw add-layer --image /home/buildd/roc…   117MB     
+/usr/bin/nano
+base
+/usr/bin/nano

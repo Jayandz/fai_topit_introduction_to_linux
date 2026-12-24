@@ -1,0 +1,41 @@
+# fdisk -l /dev/sdb
+test "$(cat /sys/class/block/sdb1/start)" = 2048
+blkid /dev/sdb1
+blockdev --getsize64 /dev/sdb1
+tune2fs -l /dev/sdb1 | grep -E '^Block (size|count)'
+e2fsck -f -p /dev/sdb1
+resize2fs /dev/sdb1
+mount /dev/sdb1 /mnt/disk1
+tune2fs -l /dev/sdb1 | grep -E '^Block (size|count)'
+df -hT /mnt/disk1
+cat /mnt/disk1/check.txt
+sha256sum /etc/hostname /mnt/disk1/check.txt
+cmp /etc/hostname /mnt/disk1/check.txt && echo MATCH
+
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 2AE4A0C6-0359-4181-8E3C-1884D5C93909
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 4192255 4190208   2G Linux filesystem
+/dev/sdb1: UUID="c8ca40c0-ad1e-4d0f-bcf6-008903c0bf10" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="781aa0fc-4175-4e4e-b1ae-4054cf73a1a9"
+2145386496
+Block count:              262144
+Block size:               4096
+/dev/sdb1: 13/65536 files (0.0% non-contiguous), 13020/262144 blocks
+resize2fs 1.47.2 (1-Jan-2025)
+Resizing the filesystem on /dev/sdb1 to 523776 (4k) blocks.
+The filesystem on /dev/sdb1 is now 523776 (4k) blocks long.
+
+Block count:              523776
+Block size:               4096
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdb1      ext4  2.0G  284K  1.9G   1% /mnt/disk1
+itmo45
+60dea16a27830aafabb71d3b5910bdcb205ff1eafbddce47a558f392d89bc000  /etc/hostname
+60dea16a27830aafabb71d3b5910bdcb205ff1eafbddce47a558f392d89bc000  /mnt/disk1/check.txt
+MATCH

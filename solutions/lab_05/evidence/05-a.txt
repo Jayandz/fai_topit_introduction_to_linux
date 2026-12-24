@@ -1,0 +1,27 @@
+# test ! -e /wp
+docker network create wp_net
+mkdir -p /wp/db_data /wp/wp_data
+DBROOT=$(openssl rand -hex 20)
+DBPASS=$(openssl rand -hex 20)
+docker run -d --name wp_db --network wp_net \
+    -v /wp/db_data:/var/lib/mysql \
+    -e MYSQL_ROOT_PASSWORD="$DBROOT" -e MYSQL_DATABASE=album \
+    -e MYSQL_USER=student -e MYSQL_PASSWORD="$DBPASS" mysql:8.0
+docker run -d --name wp_web --network wp_net -p 8080:80 \
+    -v /wp/wp_data:/var/www/html/wp-content \
+    -e WORDPRESS_DB_HOST=wp_db -e WORDPRESS_DB_NAME=album \
+    -e WORDPRESS_DB_USER=student -e WORDPRESS_DB_PASSWORD="$DBPASS" \
+    wordpress:6.8-php8.3-apache
+unset DBROOT DBPASS
+docker ps
+docker stats --no-stream
+
+2a477fa842511d3838a89e8e6d8d53f28e389b915bf069432b8c92c341e37a46
+c2c142d752275fcc787349a857eebcc2c1b76a48e618fa4f2222985def69a021
+d3b7464e7eb43478fa661f816f6fe73cc0d5a7018836c7d6d266f2e82e57b7d1
+CONTAINER ID   IMAGE                         COMMAND                  CREATED         STATUS                  PORTS                                     NAMES
+d3b7464e7eb4   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   1 second ago    Up Less than a second   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+c2c142d75227   mysql:8.0                     "docker-entrypoint.s…"   2 seconds ago   Up 2 seconds            3306/tcp, 33060/tcp                       wp_db
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+d3b7464e7eb4   wp_web    68.74%    35.89MiB / 2.909GiB   1.20%     3.99kB / 126B   9.97MB / 67.6MB   6
+c2c142d75227   wp_db     84.53%    117.8MiB / 2.909GiB   3.95%     5.25kB / 126B   48.2MB / 21.4MB   19

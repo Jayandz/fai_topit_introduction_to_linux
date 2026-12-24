@@ -1,0 +1,48 @@
+# docker pull nginx
+docker pull ubuntu
+docker images
+
+Using default tag: latest
+latest: Pulling from library/nginx
+b13b36941fe7: Pulling fs layer
+40748add9f4f: Pulling fs layer
+df7e987f4725: Pulling fs layer
+0f46490caf80: Pulling fs layer
+5dfd90f4cd43: Pulling fs layer
+c745cb659b7c: Pulling fs layer
+36f6fd318124: Pulling fs layer
+cd6fe9994b04: Download complete
+36f6fd318124: Download complete
+0f46490caf80: Download complete
+5dfd90f4cd43: Download complete
+f7ed8b40d157: Download complete
+c745cb659b7c: Download complete
+b13b36941fe7: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+df7e987f4725: Download complete
+0f46490caf80: Pull complete
+df7e987f4725: Pull complete
+5dfd90f4cd43: Pull complete
+c745cb659b7c: Pull complete
+36f6fd318124: Pull complete
+b13b36941fe7: Pull complete
+Digest: sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+Status: Downloaded newer image for nginx:latest
+docker.io/library/nginx:latest
+Using default tag: latest
+latest: Pulling from library/ubuntu
+061e132f6062: Pulling fs layer
+07873f573b71: Pulling fs layer
+061e132f6062: Download complete
+9598104fee80: Download complete
+07873f573b71: Download complete
+07873f573b71: Pull complete
+061e132f6062: Pull complete
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:latest
+docker.io/library/ubuntu:latest
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   8c1bdbe92e92       25.9kB         9.49kB   U    
+nginx:latest         de707b1306d4        255MB         69.8MB        
+ubuntu:latest        a8417def3fc3        163MB         45.9MB        

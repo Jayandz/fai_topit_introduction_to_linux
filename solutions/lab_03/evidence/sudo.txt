@@ -1,0 +1,51 @@
+$ su u1 -c 'pwd; echo "$HOME"; env | head'
+/home/ymi
+/home/u1
+SHELL=/bin/bash
+SUDO_GID=1000
+SUDO_COMMAND=/usr/bin/bash -c su u1 -c 'pwd; echo "$HOME"; env | head'
+SUDO_USER=ymi
+PWD=/home/ymi
+LOGNAME=u1
+SUDO_HOME=/home/ymi
+HOME=/home/u1
+LANG=en_US.UTF-8
+TERM=unknown
+[exit 0]
+
+$ su - u1 -c 'pwd; echo "$HOME"; env | head'
+/home/u1
+/home/u1
+SHELL=/bin/bash
+PWD=/home/u1
+LOGNAME=u1
+HOME=/home/u1
+LANG=en_US.UTF-8
+TERM=unknown
+USER=u1
+SHLVL=1
+XDG_DATA_DIRS=/usr/share/gnome:/usr/local/share/:/usr/share/
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
+[exit 0]
+
+$ runuser -l mla-1 -c "id; sudo -l"
+uid=1001(mla-1) gid=1001(mla-1) groups=1001(mla-1),27(sudo),100(users)
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+[exit 1]
+
+$ runuser -u u1 -- sudo -k -S -p "" /usr/bin/passwd u2
+New password: Retype new password: passwd: password updated successfully
+[exit 0]
+
+$ runuser -u u1 -- sudo -k -S -p "" /usr/bin/passwd root
+Sorry, user u1 is not allowed to execute '/usr/bin/passwd root' as root on kill.myguest.virtualbox.org.
+[exit 1]
+
+$ runuser -u u1 -- sudo -k -S -p "" /usr/bin/ls /root
+Sorry, user u1 is not allowed to execute '/usr/bin/ls /root' as root on kill.myguest.virtualbox.org.
+[exit 1]
+
+$ runuser -u u1 -- sudo -k -S -p "" /usr/bin/passwd u2 root
+Sorry, user u1 is not allowed to execute '/usr/bin/passwd u2 root' as root on kill.myguest.virtualbox.org.
+[exit 1]

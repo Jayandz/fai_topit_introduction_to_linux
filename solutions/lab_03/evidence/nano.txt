@@ -1,0 +1,4 @@
+u3 used /DATA/sec3/nano in a TTY. File read after saving:
+$ cat /DATA/sec2/lab3-dec03.txt
+nano-edited-by-u3sec2-original sec2-edit
+[exit 0]

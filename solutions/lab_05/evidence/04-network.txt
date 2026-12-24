@@ -1,0 +1,78 @@
+# docker network create my_network
+docker run -dit --name u1 --network my_network my-ubuntu:1.0
+docker run -dit --name u2 --network my_network my-ubuntu:1.0
+docker exec u1 ping -c 2 u2
+docker network ls
+docker network inspect my_network
+
+df5d54a616a8ce1c41ccea04775030f8d30421883d805951c8d3af60ae49a970
+8767ce158edfd318860e7548504a071b9aea1671940afc440b58f77562d062ae
+a04fbc8f83851e689d5ffcab92e99d87e280f9e4c97e5ccc402cc9e480dace2d
+PING u2 (172.18.0.3) 56(84) bytes of data.
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=1 ttl=64 time=0.274 ms
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=2 ttl=64 time=0.105 ms
+
+--- u2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.105/0.189/0.274/0.084 ms
+NETWORK ID     NAME         DRIVER    SCOPE
+4a8f2161776a   bridge       bridge    local
+0ae1a9b6bf76   host         host      local
+df5d54a616a8   my_network   bridge    local
+3d0c7c971860   none         null      local
+[
+    {
+        "Name": "my_network",
+        "Id": "df5d54a616a8ce1c41ccea04775030f8d30421883d805951c8d3af60ae49a970",
+        "Created": "2026-12-17T10:05:33.165809144+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "8767ce158edfd318860e7548504a071b9aea1671940afc440b58f77562d062ae": {
+                "Name": "u1",
+                "EndpointID": "5b8244ae21e495279ead2d735b3a7cbad75e39a422f7f1cbca3bac4d83f74dbb",
+                "MacAddress": "be:ec:87:f8:ad:2c",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "a04fbc8f83851e689d5ffcab92e99d87e280f9e4c97e5ccc402cc9e480dace2d": {
+                "Name": "u2",
+                "EndpointID": "77f7d38d0d718453da5414f38aa1af2aabc8b3d6bfcabad91e47ed10d9527861",
+                "MacAddress": "92:b0:89:66:e7:50",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
